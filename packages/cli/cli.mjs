@@ -11,8 +11,10 @@
  *   rhetorlint --sarif press-release.txt > rhetorlint.sarif
  *   rhetorlint --max 8 comms/*.md        # exit 1 if any file exceeds 8 tells/100 words
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { createRequire } from "node:module";
+import { basename, dirname, isAbsolute, join, relative, sep } from "node:path";
+import { pathToFileURL } from "node:url";
 
 // Read, never restate: a literal here becomes a lie on the next bump.
 const VERSION = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version;
@@ -39,17 +41,21 @@ Usage:
   rhetorlint [options] [files...]        analyze files, or stdin if none
 
 Options:
-  --json            emit the RhetorLint JSON result
+  --json            emit the RhetorLint JSON result; for two or more files, an
+                    array whose items each add a "file" key
   --sarif           emit SARIF 2.1.0 (for editors / CI / code-scanning)
-  --max <n>         exit 1 if tells-per-100-words exceeds n (a CI spin-gate)
+  --max <n>         exit 1 if any input has more than n tells per 100 words
+                    (rounded to one decimal; 0 allows no tell at all)
   --rules <path>    use a custom rule pack instead of @rhetorlint/rules-en
   --quiet           suppress the human report (useful with --max)
   --no-color        disable ANSI color
   -v, --version     print version
   -h, --help        print this help
 
-It marks manipulation in the words. It does not read the person, detect lies,
-or judge whether a claim is factually true.`;
+Exit codes: 0 done, 1 over --max, 2 a bad option, rule pack or unreadable input.
+
+It marks patterns in the words. It does not read the person, detect lies, or
+judge whether a claim is factually true. Honest writers use these words too.`;
 
 function parseArgs(argv) {
   const o = { files: [], json: false, sarif: false, max: null, rules: null, quiet: false, color: true };
@@ -59,18 +65,24 @@ function parseArgs(argv) {
     else if (a === "--sarif") o.sarif = true;
     else if (a === "--quiet") o.quiet = true;
     else if (a === "--no-color") o.color = false;
-    else if (a === "--max") o.max = Number(argv[++i]);
-    else if (a === "--rules") o.rules = argv[++i];
+    else if (a === "--max") {
+      // A gate that cannot read its limit must fail, not pass everything.
+      const value = argv[++i];
+      o.max = value === undefined || value.trim() === "" ? NaN : Number(value);
+      if (!Number.isFinite(o.max) || o.max < 0) {
+        o.error = `--max needs a number of 0 or more, got ${value === undefined ? "nothing" : JSON.stringify(value)}`;
+      }
+    }
+    else if (a === "--rules") {
+      o.rules = argv[++i];
+      if (!o.rules || o.rules.startsWith("--")) o.error = "--rules needs the path of a rule pack";
+    }
     else if (a === "-v" || a === "--version") o.version = true;
     else if (a === "-h" || a === "--help") o.help = true;
     else if (a.startsWith("-")) { o.error = `unknown option: ${a}`; }
     else o.files.push(a);
   }
   return o;
-}
-
-function readStdin() {
-  try { return readFileSync(0, "utf8"); } catch { return ""; }
 }
 
 const C = (on) => on
@@ -89,9 +101,56 @@ function report(name, result, c) {
   if (result.marks.length) lines.push("");
   for (const m of result.marks) {
     lines.push(`  ${c.mark(" " + m.actual + " ")}  ${c.dim(m.ruleId)}`);
-    lines.push(`    ${c.dim(m.note)}`);
+    if (m.note) lines.push(`    ${c.dim(m.note)}`);
   }
   return lines.join("\n");
+}
+
+/** Read a named file, or stdin when `file` is null; or say why its text cannot be read. */
+function readInput(file) {
+  const name = file ?? "(stdin)";
+  let bytes;
+  try { bytes = readFileSync(file ?? 0); }
+  catch (e) {
+    // No stdin at all is no input, which main() reports.
+    if (file === null) return { name, uri: "source", text: "" };
+    return { name, problem: e.message };
+  }
+  try {
+    // Text in another encoding would decode to other words and report too few
+    // tells, so refuse it. UTF-16 can pass for UTF-8, but not without a NUL.
+    if (bytes.includes(0)) throw new TypeError("it contains NUL bytes");
+    // This drops a byte order mark, which SARIF offsets must not count.
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    return { name, uri: file === null ? "source" : fileUri(file), text };
+  } catch (e) {
+    return { name, problem: e instanceof TypeError ? "not UTF-8 text" : e.message };
+  }
+}
+
+/** The file as SARIF names it: relative to the working directory when inside it. */
+function fileUri(file) {
+  // process.cwd() is a real path, so compare real folders, and keep the name.
+  const real = join(realpathSync(dirname(file)), basename(file));
+  const path = relative(process.cwd(), real);
+  if (path === "" || isAbsolute(path) || path.split(sep)[0] === "..") return pathToFileURL(real).href;
+  return path.split(sep).map(encodeURIComponent).join("/");
+}
+
+/** One SARIF run for every input: code scanning refuses two runs of one tool in a file. */
+function mergeSarif(logs) {
+  const [first] = logs;
+  const run = first.log.runs[0];
+  const rules = new Map(logs.flatMap(({ log }) => log.runs[0].tool.driver.rules).map((rule) => [rule.id, rule]));
+  return { ...first.log, runs: [{
+    ...run,
+    tool: { driver: { ...run.tool.driver, rules: [...rules.values()] } },
+    results: logs.flatMap(({ log }) => log.runs[0].results),
+    properties: {
+      densities: logs.map(({ uri, log }) => ({ uri, ...log.runs[0].properties.density })),
+      note: run.properties.note
+    }
+  }] };
 }
 
 async function main() {
@@ -108,12 +167,13 @@ async function main() {
     return 2;
   }
 
-  const inputs = o.files.length
-    ? o.files.map((f) => { try { return { name: f, text: readFileSync(f, "utf8") }; }
-        catch (e) { process.stderr.write(`skipping ${f}: ${e.message}\n`); return null; } }).filter(Boolean)
-    : [{ name: "(stdin)", text: readStdin() }];
+  const read = (o.files.length ? o.files : [null]).map(readInput);
+  const inputs = read.filter((i) => i.problem === undefined);
+  const unread = read.filter((i) => i.problem !== undefined);
+  for (const i of unread) process.stderr.write(`could not read ${i.name}: ${i.problem}\n`);
 
-  if (!inputs.length || inputs.every((i) => !i.text.trim())) {
+  if (!inputs.length) return 2;
+  if (!o.files.length && !inputs[0].text.trim()) {
     process.stderr.write("no input. Pass files or pipe text on stdin. Try --help.\n");
     return 2;
   }
@@ -122,33 +182,41 @@ async function main() {
   const { toSarif } = await loadSarif();
 
   const c = C(o.color && process.stdout.isTTY && !o.json && !o.sarif);
-  const results = inputs.map((i) => ({ name: i.name, result: analyze(i.text, { rules }) }));
+  let results;
+  try {
+    results = inputs.map((i) => ({ ...i, result: analyze(i.text, { rules }) }));
+  } catch (e) {
+    process.stderr.write(`could not use ${o.rules ? `rule pack ${o.rules}` : "the rule pack"}: ${e.message}\n`);
+    return 2;
+  }
 
   if (o.json) {
-    const payload = results.length === 1 ? results[0].result
+    // The shape follows the files named, not how many could be read.
+    const payload = o.files.length < 2 ? results[0].result
       : results.map((r) => ({ file: r.name, ...r.result }));
     process.stdout.write(JSON.stringify(payload, null, 2) + "\n");
   } else if (o.sarif) {
-    // One SARIF run per file, merged into one log.
-    const runs = results.flatMap((r) => toSarif(r.result).runs);
-    process.stdout.write(JSON.stringify({ version: "2.1.0",
-      $schema: "https://json.schemastore.org/sarif-2.1.0.json", runs }, null, 2) + "\n");
+    const logs = results.map(({ uri, result }) => ({ uri, log: toSarif(result, { uri }) }));
+    process.stdout.write(JSON.stringify(o.files.length < 2 ? logs[0].log : mergeSarif(logs), null, 2) + "\n");
   } else if (!o.quiet) {
     process.stdout.write(results.map((r) => report(r.name, r.result, c)).join("\n") + "\n");
   }
 
-  // CI gate: fail if any file is too thick with spin.
-  if (o.max != null && Number.isFinite(o.max)) {
-    const over = results.filter((r) => r.result.density.per100Words > o.max);
-    if (over.length) {
-      if (!o.json && !o.sarif) {
-        process.stderr.write(`\n${over.length} file(s) over ${o.max} tells/100 words:\n`);
-        for (const r of over) process.stderr.write(`  ${r.name}: ${r.result.density.per100Words}\n`);
-      }
-      return 1;
-    }
+  // CI gate. The limit is compared with the density the report shows.
+  const over = o.max === null ? [] : results.filter(({ result: { density } }) =>
+    density.per100Words > o.max || (o.max === 0 && density.tells > 0));
+  if (over.length) {
+    process.stderr.write(`\n${over.length} file(s) over ${o.max} tells/100 words:\n`);
+    for (const r of over) process.stderr.write(`  ${r.name}: ${r.result.density.per100Words}\n`);
   }
-  return 0;
+  // An input nobody read cannot pass a gate, so it outranks "over the limit".
+  return unread.length ? 2 : over.length ? 1 : 0;
+}
+
+// `rhetorlint … | head` closes the pipe early. That is the reader's choice, not
+// a failure, and it must not look like a failed gate.
+for (const stream of [process.stdout, process.stderr]) {
+  stream.on("error", (e) => { if (e.code !== "EPIPE") throw e; });
 }
 
 main().then((code) => {

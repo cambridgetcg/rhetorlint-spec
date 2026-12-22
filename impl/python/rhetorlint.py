@@ -24,7 +24,7 @@ from pathlib import Path
 
 SPEC_VERSION = "0.1"
 NAME = "rhetorlint (python)"
-CORE_VERSION = "0.1.4"
+CORE_VERSION = "0.2.0"
 
 # BEGIN GENERATED AGENCY LEXICON
 # spec/agency-lexicon.json version 5, written by scripts/gen-agency-lexicon.mjs.

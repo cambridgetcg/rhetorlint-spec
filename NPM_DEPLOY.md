@@ -23,8 +23,8 @@ The three packages that publish (nothing else does):
 | order | package | depends on |
 |------|---------|-----------|
 | 1 | `@rhetorlint/core` | — |
-| 2 | `@rhetorlint/rules-en` | — |
-| 3 | `@rhetorlint/cli` | `^0.1.4` core, `^0.2.0` rules-en (must be live first) |
+| 2 | `@rhetorlint/rules-en` | optional peer `>=0.2.0` core (must be live first) |
+| 3 | `@rhetorlint/cli` | `^0.2.0` core, `^0.2.0` rules-en (must be live first) |
 
 > The CLI's ranges are carets on purpose, and it was not always so: `cli@0.1.0`
 > shipped with **exact** pins, so every `npm i @rhetorlint/cli` kept installing
@@ -33,39 +33,44 @@ The three packages that publish (nothing else does):
 > receive those improvements. Keep them carets, and re-release the CLI whenever
 > a floor rises (an engine feature the CLI's own output depends on).
 
-Core 0.1.4 is the current floor for the coordinated 0.2.0 CLI and rules-en
-0.2.1. Rules-en 0.2.1 adds no pack key, so core 0.1.3 and core 0.1.2 (the one
-npm has) still parse it, but its agency note ("a past-tense passive of a fault,
-breach, concealment or decision verb") describes the 0.1.4 accountable-passive
+Core 0.2.0 is the current floor for the coordinated 0.2.0 CLI and rules-en
+0.2.1. Rules-en 0.2.1 adds no pack key, so core 0.1.x still
+parses it, but its agency note ("a past-tense passive of a fault,
+breach, concealment or decision verb") describes the 0.2.0 accountable-passive
 detector. An older core would put that note on its old, wider marks
 ("Shipments are often delayed", "The soup can be frozen"), a label that is
-false for each of them. Core 0.1.3 was the
-floor before, because it preserves modality and attribution in strip output;
-allowing core 0.1.2 would install successfully while producing the superseded
-strip semantics.
+false for each of them. Release core before rules-en: with rules-en 0.2.1 live
+and no core that meets its peer, npm can remove the core a project has and
+still exit 0. `plan` checks the CLI's dependencies, not this peer.
 
-### Core 0.1.4 + rules-en 0.2.1 — prepared 2026-10-19, not published
+### Core 0.2.0 + rules-en 0.2.1 + cli 0.2.0 — prepared, not published
 
-Prepared on `motifs/honest-marks` (stacked on `motifs/measure`); the letter for
-the person who publishes is `HANDOFF-PUBLISH-2026-10-19.md`. On 2026-10-19
-`npm view` showed core 0.1.0–0.1.2, rules-en 0.1.0–0.1.2 and cli 0.1.0–0.1.1,
-each `latest` the highest. Core 0.1.3, rules-en 0.2.0 and cli 0.2.0 were never
-published, so this release would carry all of them.
+Prepared on `motifs/honest-marks` and `packages/0.2.0`. The letter of 2026-10-19,
+`HANDOFF-PUBLISH-2026-10-19.md`, is a record: its publish and deprecate commands
+name core 0.1.4 and are superseded by this file. On 2026-12-22 npm had core and
+rules-en 0.1.0–0.1.2 and cli 0.1.0–0.1.1. Rules-en 0.2.0 was never published, so
+0.2.1 carries it too.
 
-**Core 0.1.4** contains everything in the 0.1.3 candidate below, plus the
-changes listed after this paragraph. Because 0.1.3 was never published, 0.1.4
-is also the first core on npm with that candidate's closed rule-pack
-validation. A pack core 0.1.2 reads now throws `TypeError: invalid rule pack
-at ...` when it has a key the format does not list (`$schema`, `description`,
-`author`), a family outside the taxonomy's seven, no `version`, or `level:
-"error"`. Every `^0.1.x` consumer gets this on its next install with no pin
-change: `cli@0.1.1 --rules house.json` with a `description` key exits 2 with
-that TypeError and a stack trace, where core 0.1.2 gave a mark. The version is
-Yu's choice. Published as 0.1.4, caret consumers receive both the validator
-and the agency narrowing. Published as 0.2.0, `^0.1.x` consumers receive
-neither; that needs cli `^0.2.0` for core, a rules-en peer `>=0.2.0`, and a
-regenerated explorer, door and dataset snapshot.
+**The numbers.** This engine was numbered 0.1.3 and then 0.1.4 while it was
+prepared, and tags `v0.1.3-rules-0.2.0` and `core-v0.1.3` name earlier states
+of it. Neither number was published, and neither will be: `^0.1.x` consumers
+would have received a breaking engine as a patch. They get 0.1.5, the hedge fix
+alone (below).
 
+**Core 0.2.0** validates rule packs as closed inputs. A pack core 0.1.x reads
+now throws `TypeError: invalid rule pack at ...` when it has a key the format
+does not list (`$schema`, `description`, `author`), a family outside the
+taxonomy's seven, no `version`, or `level: "error"`. It keeps every hedge and
+attribution in `strip`, tidies whitespace only where it removed something, and
+hands a rewrite adapter detached marks. It also brings:
+
+- **Speed.** Line and column come from one list of line starts: 400 KB of dense
+  prose takes 0.6 seconds, where it took over 7. Very long texts still cost more
+  than their length (1 MB of it takes 3.6), because `strip` splices once per
+  mark. A long run of spaces before a removed word no longer stalls it.
+- **SARIF.** `toSarif(result, { uri })` names the analyzed file, and a run
+  states `columnKind`.
+- **Node 18 or later**, declared in `engines` for core and the CLI.
 - **The accountable-passive detector** behind `agency-hiding.deleted-subject`.
   It marks a `was`, `were` or `been` passive only when its participle is on a
   closed list of fault, breach, concealment and decision verbs, and only when
@@ -98,7 +103,8 @@ regenerated explorer, door and dataset snapshot.
   `SarifResult` type drops the field: an editor applying one pasted the rule's
   advice over the marked words. The advice is now the rule's `help`.
 
-**Rules-en 0.2.1** is data only, with no new key.
+**Rules-en 0.2.1** adds no pack key. It ships TypeScript types for the pack, for
+`import` and `require`, and its README says how to load it.
 
 - Nine notes and five suggestions say what the phrase does or leaves out, not
   why the writer chose it. No pattern, level, confidence or mark moves with
@@ -109,7 +115,7 @@ regenerated explorer, door and dataset snapshot.
 - The agency rule's note now reads "a past-tense passive of a fault, breach,
   concealment or decision verb". Its level falls from `warning` to `note`, and
   its confidence from 0.7 to 0.6.
-- The optional peer rises to `@rhetorlint/core >=0.1.4`. Bump core and
+- The optional peer rises to `@rhetorlint/core >=0.2.0`. Bump core and
   rules-en together. With core 0.1.2 pinned (fomoengine and
   `@agenttool/browser` pin it), `npm i @rhetorlint/rules-en` fails with
   ERESOLVE on this peer's range. Forced (`--legacy-peer-deps`, `--force`), or
@@ -117,19 +123,21 @@ regenerated explorer, door and dataset snapshot.
   the 0.2.1 note: on core 0.1.2, "Shipments are often delayed.", "The soup can
   be frozen." and "Your account was closed last week." all draw it.
 
-**CLI 0.2.0** is unchanged since 07-27 apart from its ranges (`^0.1.4` core,
-`^0.2.0` rules-en). Publishing it is a separate decision.
+**CLI 0.2.0** depends on core `^0.2.0` and rules-en `^0.2.0`. Its gate no longer
+passes what it did not check, so some green jobs will turn red:
 
-- With 0.2.0 published, a fresh `npm i @rhetorlint/cli` resolves core 0.1.4 with
-  rules-en 0.2.1: 22 rules.
-- Without it, `cli@0.1.1` stays `latest`. Its ranges are `^0.1.2` for both
-  packages, so once core 0.1.4 is live a fresh install resolves **core 0.1.4
-  with rules-en 0.1.2**: 11 rules.
+- a `--max` that is not a number of 0 or more exits 2; it used to switch the
+  gate off. `--max 0` fails on any tell, even when the density rounds to 0;
+- input that is missing, unreadable or not UTF-8 text exits 2. The other
+  files are still reported. A job that passes deleted files must filter them;
+- `--sarif` names each file and writes one run, where 0.1.1 wrote one run per
+  file, all about a file called `source`;
+- `--json` prints an array when two or more files are named, whatever could be
+  read. A failed gate also says so on stderr under `--json` and `--sarif`;
+- a bad rule pack is one line, not a stack trace, and `| head` is not a crash.
 
-That pairing loads and runs. The agency marks narrow, but they keep 0.1.2's
-note ("an agentless passive — who acted is deleted from the sentence") at
-`warning` 0.7, which is still true of every narrower mark. So publishing core
-alone already changes what `cli@0.1.1` users see.
+`cli@0.1.1` stays on core `^0.1.2`, so its users get core 0.1.5 and neither the
+closed validation nor the narrower agency marks until they install 0.2.0.
 
 **Consumers.** The estate's known dependents pin exact versions, so nothing
 reaches them until someone bumps the pin:
@@ -142,8 +150,8 @@ reaches them until someone bumps the pin:
 No known consumer imports `strip()`. But `analyze()` returns a `strip` field,
 and Aletheia shows it as `lintText().strip` and `lintArticle().stripPreview`.
 
-When a pin moves to core 0.1.4 + rules-en 0.2.1, these are the measured
-changes. Before is `main` (core 0.1.3 + rules-en 0.2.0), from `node
+When a pin moves to core 0.2.0 + rules-en 0.2.1, these are the measured
+changes, taken on 2026-10-19. Before is `main` then (core "0.1.3" + rules-en 0.2.0), from `node
 scripts/measure.mjs --consumer origin/main`; the local rows need the
 gitignored `measurement/local/`. Each agency mark is one `toSignal` rule count.
 
@@ -209,131 +217,31 @@ for (const [t, ok] of Object.entries(allowed))
   if (a(t).marks.some((x) => !ok.includes(x.ruleId))) process.exit(2)
 if (a("The risk is not extremely high.").strip !== "The risk is not extremely high.") process.exit(3)
 if (!a("Let\u2019s not forget who started this.").marks.some((x) => x.ruleId === "deflection.whataboutism")) process.exit(4)
-console.log("core 0.1.4 + rules-en 0.2.1 verified")
+console.log("core 0.2.0 + rules-en 0.2.1 verified")
 '
 ```
 
 `Your data was never sold.` still draws `absolute.universal` on `never`. That
 is the existing absolute rule, not the agency rule, so this check allows it.
 
-**Deprecation**, only after 0.1.4 is installable. Strip output before 0.1.3
-deletes hedges, and that includes the `strip` field of `analyze()`. Verified
-on core 0.1.2: `analyze("He allegedly stole it.").strip` is `"He stole it."`.
-So the message must not say `analyze()` is unaffected:
+**Deprecation**, once 0.1.5 is installable. `strip` before 0.1.5 deletes hedges,
+and that includes the `strip` field of `analyze()`: on core 0.1.2,
+`analyze("He allegedly stole it.").strip` is `"He stole it."`.
 
 ```bash
-npm deprecate '@rhetorlint/core@<0.1.3' "strip output before 0.1.3 deletes hedges ('He allegedly stole it.' -> 'He stole it.') in strip() and in analyze().strip; marks are not affected by this bug. Upgrade to >=0.1.4 (which also narrows agency-hiding marks and validates rule packs strictly; see the release notes)."
+npm deprecate '@rhetorlint/core@<0.1.5' "strip before 0.1.5 deletes hedges ('He allegedly stole it.' -> 'He stole it.') in strip() and in analyze().strip; marks are not affected. Upgrade to 0.1.5, a drop-in fix."
 ```
 
-Every published core version is below 0.1.3, so the exact-pinned consumers
-above will print this warning on their next install.
+The exact-pinned consumers above will print this warning on their next install.
 
-### Core-only meaning-preservation candidate
+### Core 0.1.5 — the hedge fix alone
 
-A core-only 0.1.3 release does **not** require publishing the 0.2.0 rule pack or
-CLI. Test it with already-published rules-en 0.1.2 so the correction can reach
-existing consumers independently of the media-rule changes.
-
-The candidate is more than the one-line hedge correction. Compared with npm
-core 0.1.2, it already includes:
-
-- preserved modality/attribution and whitespace cleanup only at removal seams;
-- closed, bounded rule-pack validation, engine-floor checks, and rejection of
-  zero-width patterns (not a guarantee of regular-expression complexity);
-- longest-first overlapping lexical matches, without mutating the rule pack;
-- detached rewrite-adapter marks and snapshotted analysis provenance;
-- tighter family types and corrected documentation.
-
-Custom packs previously tolerated by the permissive engine may now be rejected.
-Review that compatibility boundary rather than describing the candidate as
-only a strip allowlist edit. Public exports, the output schema version, and
-runtime dependencies are unchanged; SARIF and signal implementation bytes are
-unchanged in this candidate.
-
-#### Reproduce the correction through Aletheia before publication
-
-From this repository, set `ALETHEIA_CHECKOUT` to an ordinary trusted Aletheia
-checkout and `PACK_DIR` to an existing absolute scratch directory. No paths or
-local tarball dependencies belong in committed consumer metadata.
-
-```sh
-npm pack --workspace @rhetorlint/core --pack-destination "$PACK_DIR"
-core_v=$(node -p "require('./packages/core/package.json').version")
-npm run test:aletheia-consumer -- \
-  --aletheia "$ALETHEIA_CHECKOUT" \
-  --core-tarball "$PACK_DIR/rhetorlint-core-$core_v.tgz"
-```
-
-This explicit release check needs Node 20+, npm, `tar`, and registry access (or
-a sufficiently populated npm cache). It is not part of the ordinary offline
-unit suite. It executes code from the supplied trusted checkout; a disposable
-copy is isolation from the live install, not a security sandbox.
-
-The check copies only source, tests, the public feed registry, and package
-metadata into a fresh temporary directory; it rejects symlinks and omits hidden
-state and installed dependencies. It first reproduces the known core 0.1.2 loss
-of `allegedly`, then installs the supplied candidate and checks allegation,
-reported attribution, modal uncertainty, and an adjacent removable intensifier
-through **both** `lintText().strip` and `lintArticle({text}).stripPreview`.
-Annotations remain present. It also runs Aletheia's existing suite.
-
-The negative control deliberately requires Aletheia's lockfile to contain core
-0.1.2 and rules-en 0.1.2. Once that checkout adopts the fix, use its reviewed
-pre-upgrade revision for this comparison; a newer baseline fails explicitly,
-not as a successful reproduction of the old defect.
-
-`--no-save --package-lock=true` keeps lockfile reading enabled while preventing
-metadata writes. **Do not use `--package-lock=false`:** that can re-resolve and
-upgrade unrelated dependencies. The check compares installed dependency
-versions/integrities (except core), verifies unchanged manifest/lockfile bytes,
-prints the supplied tarball's SHA-256, and removes only its own temporary copy.
-Neither live Aletheia dependencies nor its metadata are updated.
-
-#### Publication and uptake remain separate
-
-Before publication, run the full release gates below and in
-`docs/core-0.2-migration.md`, inspect the core tarball, and review the candidate's
-complete delta. After explicit approval, use a **core-scoped** publication:
-the staged route with `package=core` (each dispatch carries one package), or
-the core workspace alone by hand. Do not invoke the interactive helper: it
-also offers the unpublished rules/CLI versions to npm.
-
-After the approved core release is registry-installable, update Aletheia's core
-floor to `^0.1.3`, regenerate its registry-backed lockfile, and add permanent
-allegation/preview regressions to `test/unit.test.mjs`. Retain rules `^0.1.2` for
-this isolated repair. Browser 0.6 understanding bytes stay frozen; browser
-uptake needs its own reviewed release. Dependency uptake is not deployment.
-
-#### Local candidate evidence — 2026-09-07
-
-Core source/package bytes were unchanged by this release-check work. The packed
-candidate contains nine files and no runtime dependency. Its SHA-256 is:
-
-```text
-40705425306737d515f13839a6afa9580964c9517bdea81a74b91fd58985f73c
-```
-
-Verified locally with Node 25.2.1 and npm 11.6.2 (not a complete supported-runtime
-matrix):
-
-- Full JavaScript suite: 254 passed, zero failed or skipped.
-- Python: 31 conformance cases and nine unit tests passed; Go race tests passed.
-- Demo, nine-file/31-row dataset snapshot check, generated-asset check, and the
-  real Chrome worksheet test passed.
-- Packed Aletheia comparison against clean source revision `94c6952`: old-core
-  meaning loss reproduced; all four candidate paragraphs retained qualification
-  and annotations through both consumer APIs; all 14 consumer tests passed.
-  Only core changed in the disposable installation; live dependencies and both
-  source metadata files remained unchanged.
-- A strict TypeScript 5.9.3 consumer compiled against the packed root, `/sarif`,
-  and `/signals` exports using NodeNext resolution with no emit.
-
-The first full run caught stale generated hashes after adding the root test
-command. Regeneration changed only three digest lines in the active door's
-manifest/lock; the full rerun passed. Existing runtime assets and historical
-deployment receipts were not changed. Registry still served core 0.1.2 at the
-check; **no package was published and no service was deployed**. Revalidate the
-artifact and registry state before a later authorized publication.
+Branch `release/core-0.1.5` starts from the commit whose `packages/core` is what
+npm serves as 0.1.2. One line of the engine changes, so `strip` never deletes a
+hedge or an attribution; marks, densities and accepted rule packs are 0.1.2's.
+`cli@0.1.1` and every `^0.1.x` consumer receive it on their next install. Tag it
+`core-v0.1.5` on that branch, which carries this route's workflow and script, and
+release it before 0.2.0: `plan` refuses to move `latest` backwards.
 
 `apps/explorer` and `apps/widget` are **not** npm packages (they're the site and
 the browser extension). The repo root `rhetorlint-spec` is `"private": true` and
@@ -344,7 +252,7 @@ never publishes.
 ## The staged route
 
 `.github/workflows/publish-npm.yml` releases one package per dispatch, from an
-annotated tag `<package>-v<version>` (`core-v0.1.3`, `rules-en-v0.2.1`,
+annotated tag `<package>-v<version>` (`core-v0.1.5`, `rules-en-v0.2.1`,
 `cli-v0.2.0`) on the commit whose `packages/<package>/package.json` carries
 that version. Both jobs run only when dispatched on that tag, and both check
 out `github.sha`. `prepare` holds no credentials: it tests, packs with
@@ -429,13 +337,13 @@ three-engine diff, the Python unit tests) and note any date-dependent failure.
 
 ```bash
 REVIEWED_COMMIT=<the full SHA you reviewed>
-git tag -a core-v0.1.3 -m "@rhetorlint/core 0.1.3" "$REVIEWED_COMMIT"
-git push origin core-v0.1.3
-gh workflow run publish-npm.yml --repo cambridgetcg/rhetorlint-spec --ref core-v0.1.3 \
-  -f package=core -f tag=core-v0.1.3 -f npm_tag=latest -f dry_run=true
+git tag -a core-v0.1.5 -m "@rhetorlint/core 0.1.5" "$REVIEWED_COMMIT"
+git push origin core-v0.1.5
+gh workflow run publish-npm.yml --repo cambridgetcg/rhetorlint-spec --ref core-v0.1.5 \
+  -f package=core -f tag=core-v0.1.5 -f npm_tag=latest -f dry_run=true
 ```
 
-`node scripts/npm-release.mjs check-inputs --package core --tag core-v0.1.3`
+`node scripts/npm-release.mjs check-inputs --package core --tag core-v0.1.5`
 on a clean checkout of the tag runs the same tag checks before you push. The
 dry run refuses what the real run would, except npm's trust. Its summary shows
 the receipt and the planned action (`stage`); make step d's own pack now and
@@ -457,24 +365,21 @@ that staged, so check it against two things that run did not write:
   whose ref must be the tag and whose commit must be `$REVIEWED_COMMIT`:
   `gh api repos/cambridgetcg/rhetorlint-spec/actions/workflows/publish-npm.yml/runs --jq '.workflow_runs[:5][] | "\(.id) \(.head_branch) \(.head_sha) \(.triggering_actor.login) \(.created_at)"'`
 - **Your own pack of `$REVIEWED_COMMIT`**, not of a ref name: `git clone
-  --branch core-v0.1.3` takes a branch of that name over the tag.
+  --branch core-v0.1.5` takes a branch of that name over the tag.
 
   ```bash
   dir=$(mktemp -d)
   git clone --quiet --no-checkout https://github.com/cambridgetcg/rhetorlint-spec.git "$dir/src"
-  git -C "$dir/src" ls-remote --exit-code --heads origin core-v0.1.3 && echo "STOP: a branch is named core-v0.1.3"
-  test "$(git -C "$dir/src" rev-parse 'refs/tags/core-v0.1.3^{commit}')" = "$REVIEWED_COMMIT" || echo "STOP: the tag is not the reviewed commit"
+  git -C "$dir/src" ls-remote --exit-code --heads origin core-v0.1.5 && echo "STOP: a branch is named core-v0.1.5"
+  test "$(git -C "$dir/src" rev-parse 'refs/tags/core-v0.1.5^{commit}')" = "$REVIEWED_COMMIT" || echo "STOP: the tag is not the reviewed commit"
   git -C "$dir/src" checkout --quiet --detach "$REVIEWED_COMMIT"
-  (cd "$dir/src/packages/core" && npx --yes npm@11.17.0 pack --ignore-scripts --pack-destination "$dir")
-  shasum -a 256 "$dir/rhetorlint-core-0.1.3.tgz"
+  (cd "$dir/src/packages/core" && npx --yes --package=node@24 --package=npm@11.17.0 -c "npm pack --ignore-scripts --pack-destination '$dir'")
+  shasum -a 256 "$dir/rhetorlint-core-0.1.5.tgz"
   ```
 
-  A pack of `packages/core` at `1a16766` (identical to tag
-  `v0.1.3-rules-0.2.0`'s) gave
-  `40705425306737d515f13839a6afa9580964c9517bdea81a74b91fd58985f73c` on
-  2026-09-07 (npm 11.6.2) and on 2026-11-06 (npm 11.6.2 and 11.17.0), both on
-  Node 25.2.1. The workflow packs on Node 24, which is not yet observed; hence
-  step b's comparison.
+  It packs on Node 24 because the workflow does. Another Node can compress the
+  same files differently and give another hash; if so, unpack both and
+  `diff -r` them.
 
 ```bash
 npx --yes npm@11.17.0 stage view <stage-id>       # version, dist-tag and date staged must be your run's
@@ -488,7 +393,7 @@ tarballs and `diff -r` them. For a few minutes after staging, `approve` can
 answer E409 ("automated review hasn't finished"); wait and run it again.
 
 **e. Verify, once the approval has landed.** Wait until `npx --yes
-npm@11.17.0 view @rhetorlint/core@0.1.3 version` prints `0.1.3`: dispatched
+npm@11.17.0 view @rhetorlint/core@0.1.5 version` prints `0.1.5`: dispatched
 before that, `plan` finds the version absent and tries to stage it again.
 Then dispatch exactly as in step c. `verify-existing` checks that npm lists
 the receipt's digests, points the dist-tag at the version and serves the same
@@ -496,14 +401,13 @@ bytes, retrying for up to ten minutes; the summary records
 `already_published_exact`.
 
 After the last package of a coordinated release, run step 5's clean-install
-check. After core 0.1.3 alone, install it beside npm's current rules-en and
-run step 5's engine block against them (with rules-en 0.1.2, core 0.1.3
-packed from `1a16766` passed it on 2026-11-06):
+check. After core 0.1.5 alone, install it beside npm's current rules-en and
+run step 5's engine block against them:
 
 ```bash
 cd "$(mktemp -d)" && npm init -y >/dev/null
-npm i "@rhetorlint/core@0.1.3" "@rhetorlint/rules-en@$(npm view @rhetorlint/rules-en dist-tags.latest)"
-npm ls --all                             # core must resolve to 0.1.3 for both
+npm i "@rhetorlint/core@0.1.5" "@rhetorlint/rules-en@$(npm view @rhetorlint/rules-en dist-tags.latest)"
+npm ls --all                             # core must resolve to 0.1.5 for both
 ```
 
 **f. Revoke the trust config.** npm expires only a config nothing validated,
@@ -586,7 +490,7 @@ npm publish --dry-run -w @rhetorlint/cli
 
 Confirm the tarball contents are only the intended files:
 - core → `index.mjs`, `sarif.mjs`, `signals.mjs`, their `.d.ts` files, `README.md`, `LICENSE`, `package.json`
-- rules-en → `rules.json`, `README.md`, `LICENSE`, `package.json`
+- rules-en → `rules.json`, `rules.d.ts`, `rules.d.cts`, `README.md`, `LICENSE`, `package.json`
 - cli → `cli.mjs`, `README.md`, `LICENSE`, `package.json`
 
 (Each package already declares `"publishConfig": { "access": "public" }`, so
@@ -699,8 +603,9 @@ republished. Include the relevant clean-install output as proof.
   `npm unpublish` (npm blocks it after 72h and when anything depends on the
   package). To warn users off a bad build, deprecate that exact version and name
   the reviewed replacement.
-- **Publish order matters** only because `@rhetorlint/cli` depends on the other
-  two. core and rules-en are independent.
+- **Publish order matters: core, then rules-en, then cli.** The CLI depends on
+  the other two, and rules-en 0.2.1 needs core 0.2.0 live first, or npm can
+  remove a project's core.
 - **Provenance**: the staged route signs it (`--provenance` from GitHub
   Actions); a hand publish has none.
 - If a publish fails with `402 Payment Required` or `403`, the scope/org name

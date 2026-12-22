@@ -1,4 +1,8 @@
-# RhetorLint core 0.2 migration
+# RhetorLint output 0.2 migration
+
+> **The version numbers.** This is about the *output* format, `rhetorlint: "0.1"`
+> to `"0.2"`. The npm package `@rhetorlint/core` 0.2.0 is not that change: it
+> still emits output 0.1.
 
 **Working decision for `codex/core-0.2-reconciliation` · 2026-08-24**
 

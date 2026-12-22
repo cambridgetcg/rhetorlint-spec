@@ -31,7 +31,7 @@ const HERE = fileURLToPath(new URL(".", import.meta.url));
 const REPO = resolve(HERE, "..", "..");
 const COMMITTED_RELEASE = join(HERE, "release");
 const SOURCE_REPOSITORY = "https://github.com/cambridgetcg/rhetorlint-spec";
-const SOURCE_REVISION = "2b730e0d9921e243661c3388c1b5198461812e51";
+const SOURCE_REVISION = "54a73adeb9f4f36284e35f6e8b328ee6ff8866d2";
 const PATHS = Object.freeze({
   cases: join(REPO, "conformance", "cases.json"),
   core: join(REPO, "packages", "core", "index.mjs"),
@@ -44,7 +44,7 @@ const PATHS = Object.freeze({
 });
 const SOURCE_LOCK = Object.freeze({
   cases: "sha256:9b332d71281454dc4d7f3a4590a087230f9d46acced8e291290d861c88a885ee",
-  core: "sha256:7dd2d7f9d8437e9883962591e34285229f5df8f4ccfdc31478a3bf8642037472",
+  core: "sha256:2e76d61e8c2ec1b6e08007694cabe7f6a3ba38087966360553eef607c5479fed",
   rules: "sha256:c78295cc432fca3691fd08eda922eaa3d84fd745beaa45dcf702b4d06d3a2e45",
   fixture: "sha256:cc8cbca3750d4bf7917c2161c95db3abc2787ee0995463470f79143f924a9e5c",
   license: "sha256:a1613ba5d78294b212dfdb6691181c104c4620a848ebc17a5307d769418b0d29",
@@ -115,6 +115,7 @@ export const PUBLICATION = freezeDeep({
       reviewer: "Claude Code (AI agent)",
       change: "the rule pack's notes and suggestions were reworded; the 14 note and suggestion strings new to the rows were read and hold no quotation, personal data or claim about a named party; no input changed",
       release: "not decided by the maintainer: the decision, confirmation and upload recorded here belong to the snapshot of 2026-10-22",
+      renumbered: "the engine recorded here as core 0.1.4 was never published under that number; it is released as core 0.2.0",
     },
     finding: "No blocker to a public MIT release was found: no private personal data, no allegation about a named party, no unfit content, and no third-party text long enough to matter. This is one AI agent's review, not a legal opinion.",
     outside_text: [
@@ -177,7 +178,7 @@ export const PUBLICATION = freezeDeep({
     reasoning: "the 7 to 10 stock words these cases share with the measurement items are too short to carry the items' share-alike terms, so the MIT offer that covers the repository's conformance fixture covers these cases too",
   },
   npm_packages: [
-    { spec: "@rhetorlint/core@0.1.4", file: "index.mjs", source: "core" },
+    { spec: "@rhetorlint/core@0.2.0", file: "index.mjs", source: "core" },
     { spec: "@rhetorlint/rules-en@0.2.1", file: "rules.json", source: "rules" },
   ],
 });

@@ -24,7 +24,7 @@ go -C impl/go test ./...  # 76/76 ASCII cases identical to the JS ground truth
 Go's `regexp` is RE2, which — by design — has **no lookahead**. The JS/Python
 engines once used one, `(?!\s+by\b)`, to *not* flag `"the report was written
 by the committee"` as an agent-hiding passive (the agent is named), and Go
-checked in code instead. Since core 0.1.4 no engine uses lookaround for it: the
+checked in code instead. Since core 0.2.0 no engine uses lookaround for it: the
 accountable-passive detector matches the auxiliary and participle with one
 pattern, then all three engines walk the next seven words in code for `by`,
 and walk back for the head word, over the same generated word lists

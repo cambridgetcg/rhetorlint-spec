@@ -32,7 +32,7 @@ import (
 const specVersion = "0.1"
 
 // coreVersion labels the engine: the core revision whose behaviour it reproduces.
-const coreVersion = "0.1.4"
+const coreVersion = "0.2.0"
 
 // agencyClass is one participle class of spec/agency-lexicon.json: the
 // participles, and the head class they need ("" for none).

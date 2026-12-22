@@ -33,3 +33,31 @@ test("subpath declarations use the consumer-resolvable self-package import", () 
     );
   }
 });
+
+test("the rule pack ships types for both module systems, beside the JSON", () => {
+  const root = new URL("../packages/rules-en/", import.meta.url);
+  const manifest = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
+  for (const [condition, types] of [["import", "./rules.d.ts"], ["require", "./rules.d.cts"]]) {
+    const entry = manifest.exports["."][condition];
+    assert.deepEqual(entry, { types, default: "./rules.json" });
+    assert.ok(manifest.files.includes(types.slice(2)));
+    assert.ok(existsSync(new URL(types, root)));
+  }
+});
+
+test("the Python engine's package carries the engine's version", () => {
+  const toml = readFileSync(new URL("../impl/python/pyproject.toml", import.meta.url), "utf8");
+  assert.match(toml, new RegExp(`^version = "${CORE_PACKAGE.version.replaceAll(".", "\\.")}"$`, "m"));
+});
+
+test("the rule pack's types are core's, copied, and import nothing", () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+  const core = read("../packages/core/index.d.ts").replaceAll("export ", "");
+  const part = (from, to) => core.slice(core.indexOf(from), core.indexOf(to)).trimEnd();
+  const types = `${part("type RhetorLintLevel", "interface RhetorLintPoint")}\n\n${part("interface RhetorLintRuleBase", "interface AnalyzeOptions")}`;
+  for (const file of ["rules.d.ts", "rules.d.cts"]) {
+    const declaration = read(`../packages/rules-en/${file}`);
+    assert.ok(declaration.includes(types), `${file} differs from core's types: copy them again`);
+    assert.doesNotMatch(declaration, /import/);
+  }
+});

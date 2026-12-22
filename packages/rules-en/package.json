@@ -5,15 +5,27 @@
   "type": "module",
   "license": "MIT",
   "main": "rules.json",
+  "types": "rules.d.cts",
   "exports": {
-    ".": "./rules.json"
+    ".": {
+      "import": {
+        "types": "./rules.d.ts",
+        "default": "./rules.json"
+      },
+      "require": {
+        "types": "./rules.d.cts",
+        "default": "./rules.json"
+      }
+    }
   },
   "files": [
     "rules.json",
+    "rules.d.ts",
+    "rules.d.cts",
     "README.md"
   ],
   "peerDependencies": {
-    "@rhetorlint/core": ">=0.1.4"
+    "@rhetorlint/core": ">=0.2.0"
   },
   "peerDependenciesMeta": {
     "@rhetorlint/core": {

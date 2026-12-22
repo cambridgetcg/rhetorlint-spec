@@ -25,7 +25,7 @@
 
 const SPEC_VERSION = "0.1";
 const NAME = "@rhetorlint/core";
-const CORE_VERSION = "0.1.4";
+const CORE_VERSION = "0.2.0";
 
 const RULE_FAMILIES = new Set([
   "manipulative-wording", "simplification", "distraction",
@@ -567,13 +567,23 @@ function matchesFor(rule, text) {
   return out;
 }
 
-/** Build {line, column, offset} for a character offset. */
-function pointAt(text, offset) {
-  let line = 1, last = -1;
-  for (let i = 0; i < offset; i++) {
-    if (text.charCodeAt(i) === 10) { line++; last = i; }
-  }
-  return { line, column: offset - last, offset };
+/**
+ * A reader that builds {line, column, offset} for a character offset. It finds
+ * the line starts once, then searches them, so a long text with many marks is
+ * not read again from its start for each one.
+ */
+function pointReader(text) {
+  const starts = [0];
+  for (let i = text.indexOf("\n"); i !== -1; i = text.indexOf("\n", i + 1)) starts.push(i + 1);
+  return (offset) => {
+    let low = 0, high = starts.length - 1;
+    while (low < high) {
+      const middle = (low + high + 1) >> 1;
+      if (starts[middle] <= offset) low = middle;
+      else high = middle - 1;
+    }
+    return { line: low + 1, column: offset - starts[low] + 1, offset };
+  };
 }
 
 function countWords(text) {
@@ -772,6 +782,7 @@ function analyze(text, options = {}) {
   const reportedLocale = requestedLocale || pack.locale || "en";
   const rulesProvenance = pack.id + "@" + pack.version;
   const marks = [];
+  const pointAt = pointReader(text);
   for (const rule of pack.rules) {
     const scoped = NEGATION_SCOPED.has(rule.ruleId);
     for (const hit of matchesFor(rule, text)) {
@@ -781,7 +792,7 @@ function analyze(text, options = {}) {
         family: rule.family,
         technique: rule.technique,
         actual: hit.actual,
-        position: { start: pointAt(text, hit.index), end: pointAt(text, hit.index + hit.length) },
+        position: { start: pointAt(hit.index), end: pointAt(hit.index + hit.length) },
         note: rule.note,
         expected: rule.expected ? [...rule.expected] : [],
         confidence: rule.confidence,
@@ -866,9 +877,12 @@ function strip(text, marks) {
 
 /** Tidy only horizontal whitespace and duplicate commas touching one removed span. */
 function joinRemovalSeam(left, right) {
-  const leftWhitespace = /[\t ]+$/.exec(left)?.[0] || "";
+  // Walked back by hand: /[\t ]+$/ retries from every space in a long run.
+  let leftEnd = left.length;
+  while (leftEnd > 0 && (left[leftEnd - 1] === " " || left[leftEnd - 1] === "\t")) leftEnd--;
+  const leftWhitespace = left.slice(leftEnd);
   const rightWhitespace = /^[\t ]+/.exec(right)?.[0] || "";
-  let leftCore = left.slice(0, left.length - leftWhitespace.length);
+  let leftCore = left.slice(0, leftEnd);
   let rightCore = right.slice(rightWhitespace.length);
 
   if (leftWhitespace && rightWhitespace) {

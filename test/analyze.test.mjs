@@ -666,3 +666,31 @@ test("SARIF conversion is well-formed", () => {
   }
   assert.deepEqual(run.properties.density, r.density);
 });
+
+test("line and column agree with a plain count on every mark", () => {
+  const text = "Mistakes were made.\r\n\n  Everyone knows. \u{1F600} We are extremely sorry.\nNo data was lost; mistakes were made.\n";
+  const { marks } = analyze(text, { rules: RULES });
+  assert.ok(marks.length >= 4);
+  for (const { position } of marks) for (const point of [position.start, position.end]) {
+    const before = text.slice(0, point.offset);
+    assert.equal(point.line, before.split("\n").length);
+    assert.equal(point.column, point.offset - before.lastIndexOf("\n"));
+  }
+});
+
+test("a long text does not stall the engine", () => {
+  // Before 0.2.0, 400 KB took over 7 s and 200,000 spaces about 16 s. The limit
+  // is generous on purpose: it catches a stall, not a slow machine.
+  const started = performance.now();
+  analyze("We take your privacy extremely seriously, and mistakes were made.\n".repeat(6000), { rules: RULES });
+  analyze(`It is${" ".repeat(200000)}extremely good.`, { rules: RULES });
+  assert.ok(performance.now() - started < 5000);
+});
+
+test("toSarif names the file it is given, and refuses an empty name", () => {
+  const result = analyze(SPECIMEN, { rules: RULES });
+  const uri = (log) => log.runs[0].results[0].locations[0].physicalLocation.artifactLocation.uri;
+  assert.equal(uri(toSarif(result)), "source");
+  assert.equal(uri(toSarif(result, { uri: "comms/a.md" })), "comms/a.md");
+  assert.throws(() => toSarif(result, { uri: "" }), /uri must be a non-empty string/);
+});

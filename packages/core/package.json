@@ -1,6 +1,6 @@
 {
   "name": "@rhetorlint/core",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "Reference engine for the RhetorLint spec: marks rhetorical tells in text, on-device, zero dependencies. Reads the language, never the person.",
   "type": "module",
   "license": "MIT",
@@ -29,6 +29,9 @@
     "signals.d.ts",
     "README.md"
   ],
+  "engines": {
+    "node": ">=18"
+  },
   "homepage": "https://github.com/cambridgetcg/rhetorlint-spec#readme",
   "repository": {
     "type": "git",
