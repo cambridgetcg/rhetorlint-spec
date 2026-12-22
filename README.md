@@ -2,7 +2,7 @@
 
 **A portable way to see manipulation in language — and refuse the pseudoscience of "reading the person."**
 
-RhetorLint marks countable rhetorical tells in the *words*: a deleted subject that hides who acted, a hedge that lowers a promise you can later deny, an absolute that claims more than anyone could know. Every mark points at a real, visible phrase. It never claims to detect a liar, and it never decides whether a claim is factually true.
+RhetorLint marks countable rhetorical tells in the *words*: a passive that leaves out who acted, a hedge that leaves a statement open, an absolute that leaves no room for exceptions. Every mark points at a real, visible phrase and says what that phrase does or leaves out. Honest writers use these words too, so a mark is a question to ask, not a charge. It never claims to detect a liar, and it never decides whether a claim is factually true.
 
 This repository is the **open RhetorLint framework**: a specification you can implement in any language, plus a zero-dependency reference engine.
 
@@ -40,13 +40,13 @@ node scripts/demo.mjs
   density: 4 tells / 18 words = 22.2 per 100 words
 
   · [manipulative-wording]  "We take your privacy extremely seriously"
-      rehearsed contrition — the shape of an apology with the substance removed
+      a stock phrase of concern, commitment or apology — on its own it does not say what was done or what will be done
   · [manipulative-wording]  "extremely"
       an intensifier — turns up the emotional volume without adding fact
   · [agency-hiding]  "were made"
       a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause
   · [manipulative-wording]  "reaching out to"
-      a hedge — lowers a promise you can later deny
+      often a hedge — can make the statement softer or less exact; honest writers use these words too
 
   strip (deterministic, on-device):
   We take your privacy seriously, and regrettably, mistakes [who?] were made. We are reaching out to affected users.

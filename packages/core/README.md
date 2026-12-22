@@ -2,7 +2,7 @@
 
 The reference engine for the RhetorLint spec. Marks rhetorical tells in text, on-device, with **zero dependencies**. Reads the language, never the person.
 
-Paths such as `spec/output.schema.json` name files in the source repository, `github.com/cambridgetcg/rhetorlint-spec`, which is not public at present.
+Paths such as `spec/output.schema.json` name files in the source repository, `github.com/cambridgetcg/rhetorlint-spec`.
 
 ## Install
 
@@ -59,7 +59,7 @@ states exactly what it reads and what it misses.
 
 The deterministic, on-device de-spin removes only loaded intensifiers and flags
 each passive the agency-hiding rule marks with `[who?]`. Modality and attribution—including
-deniable modals and `allegedly`—remain intact because deleting them can
+hedging modals and `allegedly`—remain intact because deleting them can
 strengthen or otherwise change a claim. `strip` is a conservative reading aid,
 not a guarantee of grammatical or meaning-preserving revision; all other tells
 remain *marked* for the reader to judge.
@@ -153,7 +153,7 @@ consent, factual truth, intent, or safety. The callback result is not persisted
 or cryptographically bound to the covenant. Do not copy it into `metadata` and
 claim that the approval or RhetorLint review was signed.
 
-AgentTool's source repository, which is not public at present, keeps a runnable,
+AgentTool's source repository, `github.com/cambridgetcg/agenttool`, keeps a runnable,
 zero-socket covenant-mirror example
 (`packages/sdk-ts/examples/rhetorlint-covenant-mirror.ts`) whose default run refuses before any submission; its explicit demo-approval
 path signs and submits once to an in-memory transport.

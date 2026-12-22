@@ -2,7 +2,7 @@
 
 The English **tell-pack** for RhetorLint: declarative rules for the families of rhetorical manipulation, aligned to the SemEval-2023 persuasion taxonomy. Data, not code — so any engine in any language can read it.
 
-Paths such as `spec/taxonomy.yaml` name files in the source repository, `github.com/cambridgetcg/rhetorlint-spec`, which is not public at present.
+Paths such as `spec/taxonomy.yaml` name files in the source repository, `github.com/cambridgetcg/rhetorlint-spec`.
 
 ## Rule shape
 
@@ -25,7 +25,7 @@ Paths such as `spec/taxonomy.yaml` name files in the source repository, `github.
 | `type` | how it matches | example families |
 |--------|----------------|------------------|
 | `lexical` | word-boundary match against a `terms` list | intensifiers, absolutes, softener hedges |
-| `pattern` | a regular expression | weasel attribution, whataboutism, rehearsed contrition |
+| `pattern` | a regular expression | weasel attribution, whataboutism, stock apologies |
 | `structural` | a named built-in `detector` (currently `agentless-passive`) | agency-hiding |
 
 Simple regex and word-lists cover most families. The structural check-type is what RhetorLint's deleted-subject / agency-hiding tells need — and the part that wants real grammar awareness over time.

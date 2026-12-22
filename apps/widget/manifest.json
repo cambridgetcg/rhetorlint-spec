@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "RhetorLint — read the subtext",
   "version": "0.2.1",
-  "description": "Select text on any page and mark the rhetorical tells — hedges, absolutes, deleted subjects, manufactured urgency, spin. On-device; nothing leaves your browser.",
+  "description": "Select text on any page and mark the rhetorical tells — hedges, absolutes, deleted subjects, time pressure, spin. On-device; nothing leaves your browser.",
   "content_scripts": [
     {
       "matches": ["<all_urls>"],

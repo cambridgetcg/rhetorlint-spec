@@ -34,7 +34,7 @@ export default {
       "type": "lexical",
       "level": "info",
       "confidence": 0.6,
-      "note": "an absolute — claims more than anyone could actually know",
+      "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
       "terms": [
         "always",
         "never",
@@ -55,7 +55,7 @@ export default {
         "no exceptions"
       ],
       "expected": [
-        "(qualify: how often, who exactly, how certain)"
+        "(if there are exceptions or doubts, name them; if there are none, say how you know)"
       ]
     },
     {
@@ -65,7 +65,7 @@ export default {
       "type": "lexical",
       "level": "info",
       "confidence": 0.55,
-      "note": "a hedge — lowers a promise you can later deny",
+      "note": "often a hedge — can make the statement softer or less exact; honest writers use these words too",
       "terms": [
         "reaching out to",
         "sort of",
@@ -81,7 +81,7 @@ export default {
         "for the most part"
       ],
       "expected": [
-        "(say the concrete commitment, or drop the claim)"
+        "(say exactly what is meant; if something is uncertain, say what)"
       ]
     },
     {
@@ -91,10 +91,10 @@ export default {
       "type": "pattern",
       "level": "info",
       "confidence": 0.6,
-      "note": "a deniable modal — leaves room to say you never promised",
+      "note": "often a hedge — can mark a possibility or someone else's claim rather than a settled fact; honest uncertainty uses the same words",
       "pattern": "\\b(?:may|might|could)\\s+(?:have\\s+\\w+|be\\s+\\w+|possibly|potentially)\\b|\\b(?:reportedly|allegedly|purportedly)\\b",
       "expected": [
-        "(state what you know, and what you don't)"
+        "(say what is known, what is not known yet, and who says so)"
       ]
     },
     {
@@ -104,7 +104,7 @@ export default {
       "type": "pattern",
       "level": "note",
       "confidence": 0.65,
-      "note": "an unnamed authority — 'who says?' is deleted (a named source would instead be SemEval's Appeal to Authority, under Justification)",
+      "note": "an unnamed source — these words alone do not say who; check whether a name or reference stands nearby",
       "pattern": "\\b(?:experts?|scientists?|studies|research|sources?|critics?|analysts?|observers?|commentators?|economists?|historians?|scholars?|pundits?|reports|many(?:\\s+people)?|some(?:\\s+people)?)\\s+(?:say|says|said|agree|agrees|show|shows|claim|claims|believe|believes|argue|argues|suggest|suggests|warn|warns|warned|fear|feared|note|noted|predict|predicts|predicted|caution|cautioned)\\b|\\bit\\s+is\\s+(?:widely\\s+)?(?:believed|thought|understood|known)\\b|\\bit\\s+is\\s+often\\s+(?:said|reported)\\b|\\b(?:is|are|was|were)\\s+widely\\s+(?:regarded|described|seen|considered)\\s+as\\b|\\b(?:has|have)\\s+been\\s+(?:widely|often|repeatedly|variously)\\s+described\\s+as\\b",
       "expected": [
         "(name the source, or drop the appeal)"
@@ -117,10 +117,10 @@ export default {
       "type": "pattern",
       "level": "note",
       "confidence": 0.6,
-      "note": "a deflection — points away from the question just asked",
+      "note": "a phrase that can shift the topic — if a question came before it, check whether that question was answered",
       "pattern": "\\b(?:what\\s+about|but\\s+what\\s+about|the\\s+real\\s+(?:question|issue)\\s+(?:is|here)|let['’]?s\\s+not\\s+forget|whatabout)\\b",
       "expected": [
-        "(answer the original question first)"
+        "(if a question was asked, answer it first)"
       ]
     },
     {
@@ -130,10 +130,10 @@ export default {
       "type": "pattern",
       "level": "warning",
       "confidence": 0.7,
-      "note": "rehearsed contrition — the shape of an apology with the substance removed",
+      "note": "a stock phrase of concern, commitment or apology — on its own it does not say what was done or what will be done",
       "pattern": "\\bwe\\s+take\\s+(?:your\\s+|the\\s+)?[a-z ]{0,24}?\\bseriously\\b|\\bwe\\s+(?:sincerely\\s+)?apologi[sz]e\\s+for\\s+any\\b|\\bwe\\s+are\\s+committed\\s+to\\b|\\bwe\\s+value\\s+your\\b|\\bout\\s+of\\s+an\\s+abundance\\s+of\\s+caution\\b|\\bwe\\s+hear\\s+you\\b",
       "expected": [
-        "(say the specific thing you did wrong and the specific thing you will do)"
+        "(say what happened, what you did, and what you will do)"
       ]
     },
     {
@@ -143,7 +143,7 @@ export default {
       "type": "pattern",
       "level": "info",
       "confidence": 0.55,
-      "note": "a free-offer lure — minimises the cost or inflates the bundle to rush the yes",
+      "note": "a phrase that says no cost, no risk, no catch or nothing left out — any terms or limits are not in the phrase itself",
       "pattern": "\\b(?:absolutely\\s+free|completely\\s+free|totally\\s+free|100%\\s+free|free\\s+of\\s+charge|zero\\s+cost|at\\s+no\\s+cost|no\\s+hidden\\s+fees|risk[-‐‑– ]free|no\\s+strings\\s+attached|no\\s+obligation|everything\\s+you\\s+need|nothing\\s+to\\s+lose)\\b",
       "expected": [
         "(state the price, the terms, and what is actually included)"
@@ -156,7 +156,7 @@ export default {
       "type": "pattern",
       "level": "note",
       "confidence": 0.6,
-      "note": "manufactured urgency — pressure to act before you can weigh it",
+      "note": "a time-pressure phrase — says to act soon, or that time or stock is short; look for the exact deadline and the reason for it",
       "pattern": "\\b(?:act\\s+now|act\\s+fast|don['’]?t\\s+miss\\s+(?:out|this)|limited\\s+time|while\\s+(?:supplies|stocks)\\s+last|last\\s+chance|final\\s+hours|today\\s+only|only\\s+today|before\\s+it['’]?s\\s+too\\s+late|time\\s+is\\s+running\\s+out|the\\s+time\\s+is\\s+now|now\\s+or\\s+never)\\b",
       "expected": [
         "(state the real deadline and what actually happens after it, or drop the clock)"
@@ -366,7 +366,7 @@ export default {
       "type": "pattern",
       "level": "note",
       "confidence": 0.6,
-      "note": "a question-frame — the words assert that questions or doubts exist while the asker and the question itself are deleted",
+      "note": "a question-frame — the words speak of questions or doubts; who is asking, and what they ask, is not in the phrase",
       "pattern": "\\brais(?:es|ed|ing|e)\\s+(?:serious|troubling|disturbing|grave)\\s+(?:questions?|doubts?)\\s+(?:about|over)\\b|\\bquestions\\s+(?:linger(?:s|ed|ing)?|swirl(?:s|ed|ing)?)\\s+(?:about|over|around)\\b",
       "expected": [
         "(state the actual question and who is asking it, or make the claim outright)"
