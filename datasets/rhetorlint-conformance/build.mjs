@@ -31,7 +31,7 @@ const HERE = fileURLToPath(new URL(".", import.meta.url));
 const REPO = resolve(HERE, "..", "..");
 const COMMITTED_RELEASE = join(HERE, "release");
 const SOURCE_REPOSITORY = "https://github.com/cambridgetcg/rhetorlint-spec";
-const SOURCE_REVISION = "fcc205e42d9857e05b668c5ff7847f8ffba0930e";
+const SOURCE_REVISION = "2b730e0d9921e243661c3388c1b5198461812e51";
 const PATHS = Object.freeze({
   cases: join(REPO, "conformance", "cases.json"),
   core: join(REPO, "packages", "core", "index.mjs"),
@@ -43,9 +43,9 @@ const PATHS = Object.freeze({
   notice: join(REPO, "NOTICE"),
 });
 const SOURCE_LOCK = Object.freeze({
-  cases: "sha256:c90aaaa4cc471fa6653e4bba1646d3dafb76a42cf3104a86d1d26aac5fd5e472",
+  cases: "sha256:9b332d71281454dc4d7f3a4590a087230f9d46acced8e291290d861c88a885ee",
   core: "sha256:7dd2d7f9d8437e9883962591e34285229f5df8f4ccfdc31478a3bf8642037472",
-  rules: "sha256:b2201836c8d0050600066215fa73bb93fb1560f7bec54c35a7d4a87dd28f000a",
+  rules: "sha256:c78295cc432fca3691fd08eda922eaa3d84fd745beaa45dcf702b4d06d3a2e45",
   fixture: "sha256:cc8cbca3750d4bf7917c2161c95db3abc2787ee0995463470f79143f924a9e5c",
   license: "sha256:a1613ba5d78294b212dfdb6691181c104c4620a848ebc17a5307d769418b0d29",
   notice: "sha256:5b8345db04a6820b9e96a31dccb4e940a0196232dff39fe9ab2ff0ef5d724c72",
@@ -110,6 +110,12 @@ export const PUBLICATION = freezeDeep({
       "inputs were scanned for word runs shared with the repository's tracked files and with local uncommitted corpora",
       "17 inputs that could be real quotations were searched on the web; five of them (cases 0, 12, 68, 69 and 70) were also searched as exact phrases",
     ],
+    text_changed_since: {
+      date: "2026-12-22",
+      reviewer: "Claude Code (AI agent)",
+      change: "the rule pack's notes and suggestions were reworded; the 14 note and suggestion strings new to the rows were read and hold no quotation, personal data or claim about a named party; no input changed",
+      release: "not decided by the maintainer: the decision, confirmation and upload recorded here belong to the snapshot of 2026-10-22",
+    },
     finding: "No blocker to a public MIT release was found: no private personal data, no allegation about a named party, no unfit content, and no third-party text long enough to matter. This is one AI agent's review, not a legal opinion.",
     outside_text: [
       {
@@ -444,12 +450,12 @@ On ${PUBLICATION.provenance_review.date}, ${PUBLICATION.provenance_reviewed_by},
 origin, personal data, claims about named parties and unfit content, and found
 nothing that blocks a public MIT release. That is one AI agent's review, not a
 legal opinion; \`metadata/source-manifest.json\` records its scope, method,
-notes and limits.
+notes and limits. Notes and suggestions reworded on ${PUBLICATION.provenance_review.text_changed_since.date} were read separately;
+the maintainer has not decided a release of the snapshot that carries them.
 
 The locked source is revision \`${SOURCE_REVISION}\` of
-\`github.com/cambridgetcg/rhetorlint-spec\`, which is not public at present.
-URLs in the rows, schema and manifests that name it are identifiers; they do
-not open while it is private. Its rule pack and engine are published on npm as
+\`github.com/cambridgetcg/rhetorlint-spec\`, which was public when this snapshot
+was built. Its rule pack and engine are published on npm as
 \`${npmSpec("rules")}\` and \`${npmSpec("core")}\`, whose \`rules.json\` and \`index.mjs\` match the SHA-256
 digests in \`metadata/source-manifest.json\`.
 The stored technique names follow the project's documented SemEval-2023 to
@@ -586,7 +592,7 @@ export async function buildSnapshot() {
       url: SOURCE_REPOSITORY,
       revision: SOURCE_REVISION,
       immutable_tree: `${SOURCE_REPOSITORY}/tree/${SOURCE_REVISION}`,
-      visibility_at_release: "private",
+      visibility_at_release: "public",
       source_lock_enforced: true,
     },
     published_sources: {
