@@ -20,7 +20,7 @@ configs:
 # RhetorLint Conformance Evaluation
 
 76 exact cases derived from RhetorLint's committed conformance
-fixture. The JSONL shard digest is `sha256:50672c326c0c007e8e0bec4318b28fe084b7e5e872ddd99e07b2e9024fcebe7c`.
+fixture. The JSONL shard digest is `sha256:69d7509f3e271208edef511907a0e84ceca1f4467690a2a8d1265baa55217879`.
 
 ## What the rows support
 
@@ -62,10 +62,10 @@ legal opinion; `metadata/source-manifest.json` records its scope, method,
 notes and limits. Notes and suggestions reworded on 2026-12-22 were read separately;
 the maintainer has not decided a release of the snapshot that carries them.
 
-The locked source is revision `2b730e0d9921e243661c3388c1b5198461812e51` of
+The locked source is revision `54a73adeb9f4f36284e35f6e8b328ee6ff8866d2` of
 `github.com/cambridgetcg/rhetorlint-spec`, which was public when this snapshot
 was built. Its rule pack and engine are published on npm as
-`@rhetorlint/rules-en@0.2.1` and `@rhetorlint/core@0.1.4`, whose `rules.json` and `index.mjs` match the SHA-256
+`@rhetorlint/rules-en@0.2.1` and `@rhetorlint/core@0.2.0`, whose `rules.json` and `index.mjs` match the SHA-256
 digests in `metadata/source-manifest.json`.
 The stored technique names follow the project's documented SemEval-2023 to
 SemEval-2020 taxonomy mapping; that taxonomy file is not copied here.
