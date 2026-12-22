@@ -45,11 +45,11 @@ still exit 0. `plan` checks the CLI's dependencies, not this peer.
 
 ### Core 0.2.0 + rules-en 0.2.1 + cli 0.2.0 — prepared, not published
 
-Prepared on `motifs/honest-marks` (stacked on `motifs/measure`); the letter for
-the person who publishes is `HANDOFF-PUBLISH-2026-10-19.md`. On 2026-10-19
-`npm view` showed core 0.1.0–0.1.2, rules-en 0.1.0–0.1.2 and cli 0.1.0–0.1.1,
-each `latest` the highest. Core 0.1.3, rules-en 0.2.0 and cli 0.2.0 were never
-published, so this release would carry all of them.
+Prepared on `motifs/honest-marks` and `packages/0.2.0`. The letter of 2026-10-19,
+`HANDOFF-PUBLISH-2026-10-19.md`, is a record: its publish and deprecate commands
+name core 0.1.4 and are superseded by this file. On 2026-12-22 npm had core and
+rules-en 0.1.0–0.1.2 and cli 0.1.0–0.1.1. Rules-en 0.2.0 was never published, so
+0.2.1 carries it too.
 
 **The numbers.** This engine was numbered 0.1.3 and then 0.1.4 while it was
 prepared, and tags `v0.1.3-rules-0.2.0` and `core-v0.1.3` name earlier states
@@ -128,7 +128,7 @@ passes what it did not check, so some green jobs will turn red:
 
 - a `--max` that is not a number of 0 or more exits 2; it used to switch the
   gate off. `--max 0` fails on any tell, even when the density rounds to 0;
-- a named file that is missing, unreadable or not UTF-8 text exits 2. The other
+- input that is missing, unreadable or not UTF-8 text exits 2. The other
   files are still reported. A job that passes deleted files must filter them;
 - `--sarif` names each file and writes one run, where 0.1.1 wrote one run per
   file, all about a file called `source`;
@@ -490,7 +490,7 @@ npm publish --dry-run -w @rhetorlint/cli
 
 Confirm the tarball contents are only the intended files:
 - core → `index.mjs`, `sarif.mjs`, `signals.mjs`, their `.d.ts` files, `README.md`, `LICENSE`, `package.json`
-- rules-en → `rules.json`, `README.md`, `LICENSE`, `package.json`
+- rules-en → `rules.json`, `rules.d.ts`, `rules.d.cts`, `README.md`, `LICENSE`, `package.json`
 - cli → `cli.mjs`, `README.md`, `LICENSE`, `package.json`
 
 (Each package already declares `"publishConfig": { "access": "public" }`, so
@@ -603,8 +603,9 @@ republished. Include the relevant clean-install output as proof.
   `npm unpublish` (npm blocks it after 72h and when anything depends on the
   package). To warn users off a bad build, deprecate that exact version and name
   the reviewed replacement.
-- **Publish order matters** only because `@rhetorlint/cli` depends on the other
-  two. core and rules-en are independent.
+- **Publish order matters: core, then rules-en, then cli.** The CLI depends on
+  the other two, and rules-en 0.2.1 needs core 0.2.0 live first, or npm can
+  remove a project's core.
 - **Provenance**: the staged route signs it (`--provenance` from GitHub
   Actions); a hand publish has none.
 - If a publish fails with `402 Payment Required` or `403`, the scope/org name

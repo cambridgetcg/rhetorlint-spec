@@ -10,7 +10,7 @@ Paths such as `spec/taxonomy.yaml` name files in the source repository, `github.
 npm i @rhetorlint/core @rhetorlint/rules-en
 ```
 
-The package is one JSON file. In Node 18.20 or later, and with a bundler:
+The package is one JSON file. In Node 18.20 or 20.10 and later, and with a bundler:
 
 ```js
 import { analyze } from "@rhetorlint/core";
@@ -19,7 +19,7 @@ import rules from "@rhetorlint/rules-en" with { type: "json" };
 analyze("Mistakes were made.", { rules }).density.tells; // 1
 ```
 
-In older Node 18, load it with `require`, which every version supports:
+On an earlier 18 or 20, load it with `require`, which every version supports:
 
 ```js
 import { createRequire } from "node:module";
@@ -27,7 +27,8 @@ const rules = createRequire(import.meta.url)("@rhetorlint/rules-en");
 ```
 
 A term in a `lexical` rule of your own must start and end with an ASCII letter,
-digit or underscore. Others load but never match; use a `pattern` rule for them.
+digit or underscore. Others load, but miss the word on its own and can match
+inside a longer one (`café` in `cafés`); use a `pattern` rule for them.
 
 ## Rule shape
 

@@ -5,6 +5,10 @@
 > or `hand-v…` tags, read `NPM_DEPLOY.md` instead: the staged route
 > (`publish-npm.yml`, dispatched on a `<package>-v<version>` tag) and step 6.
 > The rest of the letter is left as it was written.
+>
+> **Note added 2026-12-22.** Core 0.1.4 was never published and never will be:
+> it is released as 0.2.0, and 0.1.5 carries the hedge fix alone. Do not run the
+> publish or deprecate commands below; `NPM_DEPLOY.md` has the current ones.
 
 Yu, or the agent at your keyboard — hello. This was written on 2026-10-19, on
 the device that built the work. Step 1 is done: the agent that wrote this

@@ -5,6 +5,7 @@
   "type": "module",
   "license": "MIT",
   "main": "rules.json",
+  "types": "rules.d.cts",
   "exports": {
     ".": {
       "import": {

@@ -11,9 +11,9 @@
  *   rhetorlint --sarif press-release.txt > rhetorlint.sarif
  *   rhetorlint --max 8 comms/*.md        # exit 1 if any file exceeds 8 tells/100 words
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { createRequire } from "node:module";
-import { isAbsolute, relative, sep } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 // Read, never restate: a literal here becomes a lie on the next bump.
@@ -85,10 +85,6 @@ function parseArgs(argv) {
   return o;
 }
 
-function readStdin() {
-  try { return readFileSync(0, "utf8"); } catch { return ""; }
-}
-
 const C = (on) => on
   ? { dim: (s) => `\x1b[2m${s}\x1b[0m`, bold: (s) => `\x1b[1m${s}\x1b[0m`,
       mark: (s) => `\x1b[43m\x1b[30m${s}\x1b[0m`, red: (s) => `\x1b[31m${s}\x1b[0m`,
@@ -110,28 +106,40 @@ function report(name, result, c) {
   return lines.join("\n");
 }
 
-/** Read a named file, or say why its text cannot be read. */
+/** Read a named file, or stdin when `file` is null; or say why its text cannot be read. */
 function readInput(file) {
+  const name = file ?? "(stdin)";
   let bytes;
-  try { bytes = readFileSync(file); }
-  catch (e) { return { name: file, problem: e.message }; }
-  // Read as UTF-8, UTF-16 text has a NUL beside every ASCII letter and would
-  // report a confident zero tells.
-  if (bytes.includes(0)) return { name: file, problem: "not UTF-8 text" };
-  return { name: file, uri: fileUri(file), text: bytes.toString("utf8") };
+  try { bytes = readFileSync(file ?? 0); }
+  catch (e) {
+    // No stdin at all is no input, which main() reports.
+    if (file === null) return { name, uri: "source", text: "" };
+    return { name, problem: e.message };
+  }
+  try {
+    // Text in another encoding would decode to other words and report too few
+    // tells, so refuse it. UTF-16 can pass for UTF-8, but not without a NUL.
+    if (bytes.includes(0)) throw new TypeError("it contains NUL bytes");
+    // This drops a byte order mark, which SARIF offsets must not count.
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    return { name, uri: file === null ? "source" : fileUri(file), text };
+  } catch (e) {
+    return { name, problem: e instanceof TypeError ? "not UTF-8 text" : e.message };
+  }
 }
 
 /** The file as SARIF names it: relative to the working directory when inside it. */
 function fileUri(file) {
-  const path = relative(process.cwd(), file);
-  if (path === "" || isAbsolute(path) || path.split(sep)[0] === "..") return pathToFileURL(file).href;
+  // process.cwd() is a real path, so compare real folders, and keep the name.
+  const real = join(realpathSync(dirname(file)), basename(file));
+  const path = relative(process.cwd(), real);
+  if (path === "" || isAbsolute(path) || path.split(sep)[0] === "..") return pathToFileURL(real).href;
   return path.split(sep).map(encodeURIComponent).join("/");
 }
 
 /** One SARIF run for every input: code scanning refuses two runs of one tool in a file. */
 function mergeSarif(logs) {
   const [first] = logs;
-  if (logs.length === 1) return first.log;
   const run = first.log.runs[0];
   const rules = new Map(logs.flatMap(({ log }) => log.runs[0].tool.driver.rules).map((rule) => [rule.id, rule]));
   return { ...first.log, runs: [{
@@ -159,16 +167,16 @@ async function main() {
     return 2;
   }
 
-  const read = o.files.length ? o.files.map(readInput) : [{ name: "(stdin)", uri: "source", text: readStdin() }];
+  const read = (o.files.length ? o.files : [null]).map(readInput);
   const inputs = read.filter((i) => i.problem === undefined);
   const unread = read.filter((i) => i.problem !== undefined);
   for (const i of unread) process.stderr.write(`could not read ${i.name}: ${i.problem}\n`);
 
+  if (!inputs.length) return 2;
   if (!o.files.length && !inputs[0].text.trim()) {
     process.stderr.write("no input. Pass files or pipe text on stdin. Try --help.\n");
     return 2;
   }
-  if (!inputs.length) return 2;
 
   const { analyze } = await loadCore();
   const { toSarif } = await loadSarif();
@@ -189,7 +197,7 @@ async function main() {
     process.stdout.write(JSON.stringify(payload, null, 2) + "\n");
   } else if (o.sarif) {
     const logs = results.map(({ uri, result }) => ({ uri, log: toSarif(result, { uri }) }));
-    process.stdout.write(JSON.stringify(mergeSarif(logs), null, 2) + "\n");
+    process.stdout.write(JSON.stringify(o.files.length < 2 ? logs[0].log : mergeSarif(logs), null, 2) + "\n");
   } else if (!o.quiet) {
     process.stdout.write(results.map((r) => report(r.name, r.result, c)).join("\n") + "\n");
   }

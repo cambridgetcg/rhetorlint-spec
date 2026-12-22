@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -166,7 +166,8 @@ test("--max 0 allows no tell, even when the density rounds to 0", () => {
 });
 
 test("a named file nobody could read fails the run; the others are still reported", () => {
-  inDirectory({ "clean.md": CLEAN, "spin.md": SPECIMEN, "wide.md": Buffer.from(SPECIMEN, "utf16le"), "empty.md": "" }, (cli) => {
+  inDirectory({ "clean.md": CLEAN, "spin.md": SPECIMEN, "wide.md": Buffer.from(SPECIMEN, "utf16le"),
+    "windows.md": Buffer.from("Let\x92s not forget who started this.", "latin1"), "empty.md": "" }, (cli) => {
     const missing = cli(["--max", "8", "--no-color", "clean.md", "nosuch.md"]);
     assert.equal(missing.status, 2);
     assert.match(missing.stdout, /clean\.md/);
@@ -175,6 +176,11 @@ test("a named file nobody could read fails the run; the others are still reporte
     const wide = cli(["--max", "8", "--quiet", "wide.md"]);
     assert.equal(wide.status, 2);
     assert.match(wide.stderr, /wide\.md: not UTF-8 text/);
+    const piped = spawnSync("node", [CLI, "--max", "0", "--quiet"], { input: Buffer.from(SPECIMEN, "utf16le"), encoding: "utf8" });
+    assert.equal(piped.status, 2, "stdin is held to the same rule");
+    assert.match(piped.stderr, /\(stdin\): not UTF-8 text/);
+    const windows = cli(["--max", "0", "--quiet", "windows.md"]);
+    assert.equal(windows.status, 2, "a Windows-1252 apostrophe hides the tell it belongs to");
     assert.equal(cli(["--max", "8", "--quiet", "empty.md"]).status, 0, "an empty file has no tells");
     assert.equal(Array.isArray(JSON.parse(cli(["--json", "clean.md", "nosuch.md"]).stdout)), true,
       "two files named give an array, whatever could be read");
@@ -205,6 +211,8 @@ test("--sarif names each file, in one run code scanning accepts", () => {
     for (const result of only.results) assert.ok(ids.includes(result.ruleId));
     assert.deepEqual(only.properties.densities.map(({ uri, tells }) => [uri, tells]),
       [["comms/a.md", 4], ["comms/my%20file%20%231.md", 1], ["clean.md", 0]]);
+    const partly = JSON.parse(cli(["--sarif", "comms/a.md", "nosuch.md"]).stdout).runs[0];
+    assert.deepEqual(partly.properties.densities.map(({ uri }) => uri), ["comms/a.md"], "two files named, one shape");
   });
 });
 
@@ -226,5 +234,18 @@ test("a reader that closes the pipe early is not a failure", () => {
   inDirectory({ "long.md": (SPECIMEN + "\n").repeat(1500) }, (cli, dir) => {
     const r = spawnSync("sh", ["-c", `"$0" "$1" --no-color long.md | head -1 >/dev/null; true`, process.execPath, CLI], { cwd: dir, encoding: "utf8" });
     assert.equal(r.stderr, "", "no crash trace");
+  });
+});
+
+test("SARIF names a file through a symlinked folder, and does not count a byte order mark", () => {
+  inDirectory({ "real/a.md": "\ufeffMistakes were made." }, (cli, dir) => {
+    symlinkSync(join(dir, "real"), join(dir, "link"));
+    const location = (r) => JSON.parse(r.stdout).runs[0].results[0].locations[0].physicalLocation;
+    const from = spawnSync("node", [CLI, "--sarif", join(dir, "link", "a.md")], { cwd: join(dir, "link"), encoding: "utf8" });
+    assert.equal(location(from).artifactLocation.uri, "a.md");
+    assert.equal(location(from).region.charOffset, 9);
+    assert.equal(location(from).region.startColumn, 10);
+    const outside = spawnSync("node", [CLI, "--sarif", "../a.md"], { cwd: (mkdirSync(join(dir, "real/in")), join(dir, "real/in")), encoding: "utf8" });
+    assert.match(location(outside).artifactLocation.uri, /^file:\/\/\/.*\/real\/a\.md$/);
   });
 });

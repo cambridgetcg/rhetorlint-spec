@@ -35,8 +35,8 @@ rhetorlint --max 8 comms/*.md
 
 `--max <n>` exits with status 1 when any input has more than `n` tells per 100
 words, as the report shows them (one decimal); `--max 0` allows no tell at all.
-Exit status 2 means a bad option, a bad rule pack, or a named file that could
-not be read as UTF-8 text. The other files are still reported, but a gate never
+Exit status 2 means a bad option, a bad rule pack, or input that could not be
+read as UTF-8 text. The other files are still reported, but a gate never
 passes on a file nobody read.
 
 A high density is a reason to read the text again, not a verdict on it: careful
@@ -44,7 +44,8 @@ writing uses hedges too.
 
 `--json` prints one result for one input. For two or more files it prints an
 array, and each item adds a `file` key; `[].concat(output)` reads both. `--sarif`
-prints one run whose results name each file, relative to the working directory.
+prints one run whose results name each file: relative to the working directory,
+or as a `file://` URI when it is outside.
 
 | option | effect |
 |---|---|
