@@ -656,6 +656,13 @@ test("SARIF conversion is well-formed", () => {
   for (const res of run.results) {
     assert.ok(["note", "warning", "error", "none"].includes(res.level));
     assert.ok(res.locations[0].physicalLocation.region.charOffset >= 0);
+    // `expected` is advice to a writer. As a SARIF fix, an editor would paste
+    // that sentence over the marked words, so it travels as rule help instead.
+    assert.equal("fixes" in res, false);
+  }
+  for (const rule of run.tool.driver.rules) {
+    const mark = r.marks.find((m) => m.ruleId === rule.id);
+    assert.equal(rule.help.text, mark.expected.join(" "));
   }
   assert.deepEqual(run.properties.density, r.density);
 });

@@ -25,16 +25,6 @@ export interface SarifResult {
     technique: string | null;
     confidence?: number;
   };
-  fixes?: Array<{
-    description: { text: string };
-    artifactChanges: Array<{
-      artifactLocation: { uri: string };
-      replacements: Array<{
-        deletedRegion: { charOffset: number; charLength: number };
-        insertedContent: { text: string };
-      }>;
-    }>;
-  }>;
 }
 
 export interface RhetorLintSarifLog {
@@ -50,6 +40,7 @@ export interface RhetorLintSarifLog {
           id: string;
           name: string;
           shortDescription: { text: string };
+          help?: { text: string };
           properties: { family: string; technique: string | null };
         }>;
       };

@@ -103,7 +103,7 @@
         "expected": {
           "type": "array",
           "items": { "type": "string" },
-          "description": "Suggested plain-truth phrasing(s) for this mark."
+          "description": "Advice to the writer on what to say instead. Guidance, not replacement text: a tool must not insert it into the passage."
         },
         "confidence": {
           "type": "number",

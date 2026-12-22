@@ -14,6 +14,9 @@ export function toSarif(result) {
         id: m.ruleId,
         name: m.ruleId.replace(/[.-]/g, "_"),
         shortDescription: { text: m.note || m.ruleId },
+        // Guidance, not a `fixes` entry: `expected` tells a writer what to say,
+        // and an editor would paste it over the phrase it marks.
+        ...(m.expected && m.expected.length ? { help: { text: m.expected.join(" ") } } : {}),
         properties: { family: m.family, technique: m.technique || null }
       });
     }
@@ -39,14 +42,7 @@ export function toSarif(result) {
         }
       }
     }],
-    properties: { family: m.family, technique: m.technique || null, confidence: m.confidence },
-    ...(m.expected && m.expected.length
-      ? { fixes: [{ description: { text: "plain-truth phrasing" },
-          artifactChanges: [{ artifactLocation: { uri: "source" },
-            replacements: [{ deletedRegion: { charOffset: m.position.start.offset,
-              charLength: m.position.end.offset - m.position.start.offset },
-              insertedContent: { text: m.expected[0] } }] }] }] }
-      : {})
+    properties: { family: m.family, technique: m.technique || null, confidence: m.confidence }
   }));
 
   return {
