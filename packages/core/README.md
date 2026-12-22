@@ -10,6 +10,8 @@ Paths such as `spec/output.schema.json` name files in the source repository, `gi
 npm i @rhetorlint/core @rhetorlint/rules-en
 ```
 
+It runs in browsers and in Node 18 or later.
+
 ## API
 
 ### `analyze(text, options) → result`
@@ -37,14 +39,13 @@ r.strip;        // "Mistakes [who?] were made."
 | `locale` | overrides the reported locale |
 | `rewrite` | *(optional)* synchronous `fn(text, marks) → string`. Plug in a model to produce a plain-truth paraphrase. Omitted → `result.rewrite` is `null`. Async adapters are rejected so the result remains JSON-safe. **The core never invents a paraphrase.** |
 
-Since 0.1.3, core validates rule packs as closed, bounded inputs before
-matching; 0.1.3 never reached npm, so on npm these checks start at 0.1.4. It
-rejects unknown fields and matcher kinds, duplicate IDs, invalid metadata,
+Since 0.2.0, core validates rule packs as closed, bounded inputs before
+matching, so a pack that 0.1.x read may now throw. It rejects unknown fields and matcher kinds, duplicate IDs, invalid metadata,
 future `minEngine` requirements, and patterns that are known or observed to
 match zero characters. These checks constrain shape and size; they do not
 certify the runtime complexity of an arbitrary regular expression.
 
-Since 0.1.4 one rule is read in its clause before it is marked:
+Since 0.2.0 one rule is read in its clause before it is marked:
 `absolute.universal` leaves a negated absolute ("not guaranteed", "isn't
 always", "Not everyone") and a clause-initial imperative "Never" before a
 verb ("Never share your password.") unmarked. A comma ends a negator's reach
@@ -64,7 +65,7 @@ strengthen or otherwise change a claim. `strip` is a conservative reading aid,
 not a guarantee of grammatical or meaning-preserving revision; all other tells
 remain *marked* for the reader to judge.
 
-Since 0.1.4 an intensifier also stays, still marked, when deleting it would
+Since 0.2.0 an intensifier also stays, still marked, when deleting it would
 strengthen a negated claim or edit someone's words:
 
 - a negator is one of the two words before it, with no `. ; : ! ?` between
@@ -85,9 +86,9 @@ open O4 rows in `measurement/contrast.json`; the last is a stated limit.
 Both checks read words and quote marks, not offsets, so the Python and Go
 engines reach the same decision for the same mark on any input.
 
-### `toSarif(result) → sarifLog` (`@rhetorlint/core/sarif`)
+### `toSarif(result, { uri }) → sarifLog` (`@rhetorlint/core/sarif`)
 
-Converts a result to [SARIF 2.1.0](https://sarifweb.azurewebsites.net/) so marks flow into editors, CI, and code-scanning. The density metric has no native SARIF slot and rides in `run.properties` — RhetorLint-JSON stays canonical; SARIF is a standard, lossy export.
+Converts a result to [SARIF 2.1.0](https://sarifweb.azurewebsites.net/) so marks flow into editors, CI, and code-scanning. Pass `uri`, the analyzed file, so they can open it; without it every result points at the placeholder `source`. The density metric has no native SARIF slot and rides in `run.properties` — RhetorLint-JSON stays canonical; SARIF is a standard, lossy export.
 
 ### `toSignal(result, options) → signal` (`@rhetorlint/core/signals`)
 
@@ -122,9 +123,9 @@ It performs no network request; the caller chooses whether and where to send the
 returned JSON-safe value. A signal marks visible language patterns only. It
 does not infer speaker intent, detect deception, or determine factual truth.
 
-### Covenant mirror before signing (forthcoming AgentTool SDK 0.14+)
+### Covenant mirror before signing (AgentTool SDK 0.14 or later)
 
-AgentTool SDK 0.13 does not have this hook. In 0.14+, `before_submit` receives
+From SDK 0.14, `before_submit` receives
 an isolated, frozen snapshot of the vow fields before signing or sending:
 
 ```js

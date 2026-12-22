@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validate } from "./helpers/schema-validator.mjs";
 
@@ -72,12 +74,12 @@ test("the CLI's dependency ranges can receive engine and rule-pack patches", () 
   }
 });
 
-test("the coordinated packages require core 0.1.4, whose detector the agency note describes", () => {
+test("the coordinated packages require core 0.2.0, whose detector the agency note describes", () => {
   // rules-en 0.2.1's agency note names the accountable-passive detector of core
-  // 0.1.4. On core 0.1.3 the same note would label the old detector's wider
+  // 0.2.0. On core 0.1.x the same note would label the old detector's wider
   // marks ("Shipments are often delayed."), so the floor rises with the note.
-  assert.equal(CLI_MANIFEST.dependencies["@rhetorlint/core"], "^0.1.4");
-  assert.equal(RULES_MANIFEST.peerDependencies["@rhetorlint/core"], ">=0.1.4");
+  assert.equal(CLI_MANIFEST.dependencies["@rhetorlint/core"], "^0.2.0");
+  assert.equal(RULES_MANIFEST.peerDependencies["@rhetorlint/core"], ">=0.2.0");
 });
 
 test("rules-en still parses on core 0.1.3: no pack key or engine floor that core lacks", () => {
@@ -126,4 +128,103 @@ test("no input is a usage error (exit 2)", () => {
 
 test("an unknown option is rejected", () => {
   assert.equal(run(["--wat"], "x").status, 2);
+});
+
+// ── the gate never passes on something it did not check ──────────────────────
+
+function inDirectory(files, body) {
+  const dir = mkdtempSync(join(tmpdir(), "rhetorlint-cli-"));
+  try {
+    for (const [name, content] of Object.entries(files)) {
+      mkdirSync(dirname(join(dir, name)), { recursive: true });
+      writeFileSync(join(dir, name), content);
+    }
+    return body((args) => spawnSync("node", [CLI, ...args], { cwd: dir, encoding: "utf8", input: "" }), dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test("a limit --max cannot read is a usage error, not an open gate", () => {
+  inDirectory({ "spin.md": SPECIMEN }, (cli) => {
+    for (const args of [["--max", "eight", "spin.md"], ["--max", "8%", "spin.md"], ["--max", "8,5", "spin.md"],
+      ["--max", "", "spin.md"], ["--max", "-1", "spin.md"], ["--max", "--quiet", "spin.md"], ["spin.md", "--max"]]) {
+      const r = cli(args);
+      assert.equal(r.status, 2, args.join(" "));
+      assert.match(r.stderr, /--max needs a number of 0 or more/);
+    }
+    assert.equal(cli(["--max", "22.2", "--quiet", "spin.md"]).status, 0, "the density the report shows passes its own limit");
+    assert.equal(cli(["--max", "22.1", "--quiet", "spin.md"]).status, 1);
+  });
+});
+
+test("--max 0 allows no tell, even when the density rounds to 0", () => {
+  const long = "Mistakes were made. " + "The ship left port. ".repeat(600);
+  assert.equal(JSON.parse(run(["--json"], long).stdout).density.per100Words, 0);
+  assert.equal(run(["--max", "0", "--quiet"], long).status, 1);
+  assert.equal(run(["--max", "0", "--quiet"], CLEAN).status, 0);
+});
+
+test("a named file nobody could read fails the run; the others are still reported", () => {
+  inDirectory({ "clean.md": CLEAN, "spin.md": SPECIMEN, "wide.md": Buffer.from(SPECIMEN, "utf16le"), "empty.md": "" }, (cli) => {
+    const missing = cli(["--max", "8", "--no-color", "clean.md", "nosuch.md"]);
+    assert.equal(missing.status, 2);
+    assert.match(missing.stdout, /clean\.md/);
+    assert.match(missing.stderr, /could not read nosuch\.md/);
+    assert.equal(cli(["--max", "8", "--quiet", "spin.md", "nosuch.md"]).status, 2, "unread outranks over the limit");
+    const wide = cli(["--max", "8", "--quiet", "wide.md"]);
+    assert.equal(wide.status, 2);
+    assert.match(wide.stderr, /wide\.md: not UTF-8 text/);
+    assert.equal(cli(["--max", "8", "--quiet", "empty.md"]).status, 0, "an empty file has no tells");
+    assert.equal(Array.isArray(JSON.parse(cli(["--json", "clean.md", "nosuch.md"]).stdout)), true,
+      "two files named give an array, whatever could be read");
+    assert.equal(Array.isArray(JSON.parse(cli(["--json", "clean.md"]).stdout)), false);
+  });
+});
+
+test("a failed gate says so on stderr and leaves --json parseable", () => {
+  const r = run(["--max", "8", "--json"], SPECIMEN);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /over 8 tells\/100 words/);
+  assert.equal(JSON.parse(r.stdout).density.tells, 4);
+});
+
+test("--sarif names each file, in one run code scanning accepts", () => {
+  inDirectory({ "comms/a.md": SPECIMEN, "comms/my file #1.md": "Mistakes were made.", "clean.md": CLEAN }, (cli, dir) => {
+    const r = cli(["--sarif", "comms/a.md", join(realpathSync(dir), "comms/my file #1.md"), "clean.md"]);
+    assert.equal(r.status, 0, r.stderr);
+    const { runs } = JSON.parse(r.stdout);
+    assert.equal(runs.length, 1);
+    const [only] = runs;
+    assert.equal(only.columnKind, "utf16CodeUnits");
+    const uris = only.results.map((result) => result.locations[0].physicalLocation.artifactLocation.uri);
+    assert.deepEqual([...new Set(uris)], ["comms/a.md", "comms/my%20file%20%231.md"]);
+    assert.equal(uris.length, 5);
+    const ids = only.tool.driver.rules.map((rule) => rule.id);
+    assert.equal(new Set(ids).size, ids.length);
+    for (const result of only.results) assert.ok(ids.includes(result.ruleId));
+    assert.deepEqual(only.properties.densities.map(({ uri, tells }) => [uri, tells]),
+      [["comms/a.md", 4], ["comms/my%20file%20%231.md", 1], ["clean.md", 0]]);
+  });
+});
+
+test("a rule pack the engine refuses is one line and exit 2; a rule needs no note", () => {
+  const rule = { ruleId: "house.synergy", family: "manipulative-wording", type: "lexical", terms: ["synergy"] };
+  const pack = { id: "house", version: "1.0.0", rules: [rule] };
+  inDirectory({ "in.md": "We value synergy.", "house.json": JSON.stringify(pack), "extra.json": JSON.stringify({ ...pack, author: "us" }) }, (cli) => {
+    const refused = cli(["--rules", "extra.json", "in.md"]);
+    assert.equal(refused.status, 2);
+    assert.match(refused.stderr, /^could not use rule pack extra\.json: .*'author' is not supported\n$/);
+    const house = cli(["--rules", "house.json", "--no-color", "in.md"]);
+    assert.equal(house.status, 0);
+    assert.doesNotMatch(house.stdout, /undefined/);
+    assert.equal(cli(["in.md", "--rules"]).status, 2);
+  });
+});
+
+test("a reader that closes the pipe early is not a failure", () => {
+  inDirectory({ "long.md": (SPECIMEN + "\n").repeat(1500) }, (cli, dir) => {
+    const r = spawnSync("sh", ["-c", `"$0" "$1" --no-color long.md | head -1 >/dev/null; true`, process.execPath, CLI], { cwd: dir, encoding: "utf8" });
+    assert.equal(r.stderr, "", "no crash trace");
+  });
 });

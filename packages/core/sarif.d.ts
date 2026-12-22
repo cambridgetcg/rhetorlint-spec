@@ -45,9 +45,15 @@ export interface RhetorLintSarifLog {
         }>;
       };
     };
+    columnKind: "utf16CodeUnits";
     results: SarifResult[];
     properties: { density: RhetorLintDensity; note: string };
   }>;
 }
 
-export function toSarif(result: RhetorLintResult): RhetorLintSarifLog;
+export interface ToSarifOptions {
+  /** The analyzed file, as a URI. Defaults to the placeholder "source". */
+  uri?: string;
+}
+
+export function toSarif(result: RhetorLintResult, options?: ToSarifOptions): RhetorLintSarifLog;

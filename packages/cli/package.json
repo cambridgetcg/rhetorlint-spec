@@ -11,8 +11,11 @@
     "cli.mjs",
     "README.md"
   ],
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
-    "@rhetorlint/core": "^0.1.4",
+    "@rhetorlint/core": "^0.2.0",
     "@rhetorlint/rules-en": "^0.2.0"
   },
   "homepage": "https://github.com/cambridgetcg/rhetorlint-spec#readme",

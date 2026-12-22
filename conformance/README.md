@@ -48,9 +48,9 @@ Marks in a case are flattened: `start` and `end` sit on the mark, not inside a
 `position` object. That is a fixture convenience, not the output shape — an
 engine emits the nested `position` of `spec/output.schema.json`.
 
-## The agency semantics change in core 0.1.4
+## The agency semantics change in core 0.2.0
 
-Core 0.1.4 narrows `agency-hiding.deleted-subject`. Before, it marked a be-verb
+Core 0.2.0 narrows `agency-hiding.deleted-subject`. Before, it marked a be-verb
 followed by any `-ed`/`-en` word or a listed irregular participle, unless `by`
 followed. Now it marks an accountable past passive, which needs all of:
 `was`, `were` or `been`, at most one adverb, a participle from a
@@ -220,7 +220,7 @@ It may have ſeen the file.     Python: hedge.deniable "may have ſeen"    Go: h
 ```
 
 That is a mark JS does not make, so here the safe direction is JS's alone.
-The agency detector no longer parts this way: since core 0.1.4 it matches an
+The agency detector no longer parts this way: since core 0.2.0 it matches an
 ASCII-lowercased copy with no case-insensitive flag, explicit `[ \t\n\r\f]`
 whitespace and closed ASCII word lists, so a look-alike letter inside one of
 its own participles joins nothing: `Your data was ſhared.` and `Data was

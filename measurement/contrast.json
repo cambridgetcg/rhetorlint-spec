@@ -1356,7 +1356,7 @@
       "actual": "was closed",
       "kind": "lesson",
       "status": "known-defect",
-      "reason": "An agentless past passive: who closed the account is not in the words. Recall the accountable-passive detector (core 0.1.4) gives up: 'closed' is a harm or news verb the words alone cannot judge ('Your account was closed at your request.' must stay silent), so it is not in spec/agency-lexicon.json and this former taxonomy example goes unmarked. Kept open so the trade stays visible.",
+      "reason": "An agentless past passive: who closed the account is not in the words. Recall the accountable-passive detector (core 0.2.0) gives up: 'closed' is a harm or news verb the words alone cannot judge ('Your account was closed at your request.' must stay silent), so it is not in spec/agency-lexicon.json and this former taxonomy example goes unmarked. Kept open so the trade stays visible.",
       "source": "constructed probe (motifs survey rules reader, 2026-10-19)",
       "tag": "O2"
     },
@@ -1401,7 +1401,7 @@
       "kind": "innocent-twin",
       "status": "holds",
       "tag": "O2",
-      "reason": "A proper name that ends in -ed; there is no passive. The old detector wrote 'My name [who?] is Fred.'; core 0.1.4 reads no participle here.",
+      "reason": "A proper name that ends in -ed; there is no passive. The old detector wrote 'My name [who?] is Fred.'; core 0.2.0 reads no participle here.",
       "source": "constructed probe (motifs survey rules reader, 2026-10-19)"
     },
     {
@@ -1511,7 +1511,7 @@
       "kind": "named-agent",
       "status": "holds",
       "tag": "O2",
-      "reason": "The agent is named in the same clause ('by Forbes', six words after the participle). conformance/cases.json case 30 pinned the old mark as ground truth; since core 0.1.4 it is a clean control.",
+      "reason": "The agent is named in the same clause ('by Forbes', six words after the participle). conformance/cases.json case 30 pinned the old mark as ground truth; since core 0.2.0 it is a clean control.",
       "source": "conformance/cases.json case 30"
     },
     {
@@ -1808,7 +1808,7 @@
       "kind": "innocent-twin",
       "status": "known-defect",
       "tag": "O2-twin",
-      "reason": "The company names itself ('we closed') and its CEO in the same sentence. Since core 0.1.4 'laid off' is a concealment-class participle, and the detector reads the clause, not the sentence, so it asks 'who?' of 'were laid off'.",
+      "reason": "The company names itself ('we closed') and its CEO in the same sentence. Since core 0.2.0 'laid off' is a concealment-class participle, and the detector reads the clause, not the sentence, so it asks 'who?' of 'were laid off'.",
       "source": "constructed honest twin (frontier design proposal, 2026-10-19)"
     },
     {

@@ -2,7 +2,7 @@
  "measurement": 1,
  "about": "Does the engine agree with one reader? Precision per rule x stratum on the committed items. Labels are one reader's judgement, not proof; floors are reported and never gate.",
  "engine": {
-  "core": "@rhetorlint/core@0.1.4",
+  "core": "@rhetorlint/core@0.2.0",
   "rules": "@rhetorlint/rules-en@0.2.1"
  },
  "floors": {
