@@ -373,13 +373,13 @@ that staged, so check it against two things that run did not write:
   git -C "$dir/src" ls-remote --exit-code --heads origin core-v0.1.5 && echo "STOP: a branch is named core-v0.1.5"
   test "$(git -C "$dir/src" rev-parse 'refs/tags/core-v0.1.5^{commit}')" = "$REVIEWED_COMMIT" || echo "STOP: the tag is not the reviewed commit"
   git -C "$dir/src" checkout --quiet --detach "$REVIEWED_COMMIT"
-  (cd "$dir/src/packages/core" && npx --yes npm@11.17.0 pack --ignore-scripts --pack-destination "$dir")
+  (cd "$dir/src/packages/core" && npx --yes --package=node@24 --package=npm@11.17.0 -c "npm pack --ignore-scripts --pack-destination '$dir'")
   shasum -a 256 "$dir/rhetorlint-core-0.1.5.tgz"
   ```
 
-  Compare it with a pack made on Node 24, as the workflow's is. On another Node
-  the gzip layer can differ while the files inside are the same: then unpack
-  both and `diff -r` them.
+  It packs on Node 24 because the workflow does. Another Node can compress the
+  same files differently and give another hash; if so, unpack both and
+  `diff -r` them.
 
 ```bash
 npx --yes npm@11.17.0 stage view <stage-id>       # version, dist-tag and date staged must be your run's

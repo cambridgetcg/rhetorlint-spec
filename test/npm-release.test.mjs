@@ -751,7 +751,7 @@ test('the runbook packs the reviewed commit, verifies after approval, then revok
   assert.doesNotMatch(code, /git clone[^\n]*--branch/)
   assert.match(code, /ls-remote --exit-code --heads origin core-v0\.1\.5/)
   assert.match(code, /rev-parse 'refs\/tags\/core-v0\.1\.5\^\{commit\}'\)" = "\$REVIEWED_COMMIT"/)
-  assert.match(code, /checkout --quiet --detach "\$REVIEWED_COMMIT"\n[^\n]*npm@11\.17\.0 pack --ignore-scripts/)
+  assert.match(code, /checkout --quiet --detach "\$REVIEWED_COMMIT"\n[^\n]*node@24 --package=npm@11\.17\.0 -c "npm pack --ignore-scripts/)
   const verify = staged.indexOf('**e. Verify')
   assert.ok(verify > 0 && staged.indexOf('view @rhetorlint/core@0.1.5 version', verify) > verify, 'step e waits for npm view')
   const revoke = staged.search(/npm@\S+ trust revoke @rhetorlint\/core --id=/)
