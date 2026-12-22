@@ -56,11 +56,6 @@ test("strip subtracts adverbial spin and flags the hidden agent, without breakin
   assert.ok(!/\s{2,}/.test(r.strip), "no double spaces left at removal seams");
 });
 
-test("stripping a deniable adverb is grammar-safe", () => {
-  const r = analyze("The outage reportedly affected some users.", { rules: RULES });
-  assert.ok(!/reportedly/.test(r.strip), "'reportedly' removed");
-});
-
 test("an honest, active sentence produces zero tells", () => {
   const clean = "I made a mistake and I will fix it by Friday.";
   const r = analyze(clean, { rules: RULES });
@@ -133,4 +128,19 @@ test("SARIF conversion is well-formed", () => {
     assert.ok(res.locations[0].physicalLocation.region.charOffset >= 0);
   }
   assert.deepEqual(run.properties.density, r.density);
+});
+
+test("strip never deletes a hedge or an attribution", () => {
+  // npm's 0.1.2 returned "He stole it.", "The drug to pregnant women." and
+  // "Police said he?] been armed." for these.
+  for (const [text, stripped] of [
+    ["He allegedly stole it.", "He allegedly stole it."],
+    ["The drug may be harmful to pregnant women.", "The drug may be harmful to pregnant women."],
+    ["Police said he may have been armed.", "Police said he may have [who?] been armed."],
+    ["It was reportedly an extremely large leak.", "It was reportedly an large leak."],
+  ]) {
+    const result = analyze(text, { rules: RULES });
+    assert.equal(result.strip, stripped);
+    assert.ok(result.marks.some((mark) => mark.ruleId === "hedge.deniable"), "still marked");
+  }
 });

@@ -25,7 +25,7 @@
 
 const SPEC_VERSION = "0.1";
 const NAME = "@rhetorlint/core";
-const CORE_VERSION = "0.1.2";
+const CORE_VERSION = "0.1.5";
 
 /** Words the -ed/-en passive heuristic should treat as predicate adjectives, not passives.
  *  Includes plain -en adjectives/numerals ("open", "seven") the \w+en pattern would
@@ -97,12 +97,12 @@ function countWords(text) {
 }
 
 /**
- * The ruleIds whose phrases `strip` may remove without breaking grammar.
- * Deliberately conservative: only adverbial spin (intensifiers, deniable
- * adverbs) is subtracted. Verb-phrase hedges and structural tells are left
- * MARKED for the reader to judge — strip subtracts spin, it never paraphrases.
+ * The ruleIds whose phrases `strip` may remove. Only loaded intensifiers:
+ * removing "allegedly" or "may have been" would turn a claim or a possibility
+ * into a fact, so hedges stay MARKED for the reader to judge, as every other
+ * tell does.
  */
-const REMOVABLE = new Set(["intensifier.loaded", "hedge.deniable"]);
+const REMOVABLE = new Set(["intensifier.loaded"]);
 
 /**
  * analyze(text, options) -> a RhetorLint result object (see the spec).
@@ -180,7 +180,7 @@ function analyze(text, options = {}) {
 /**
  * strip(text, marks) -> deterministic de-spun text.
  *
- * Removes hedge and intensifier phrases and flags each agentless passive
+ * Removes loaded intensifiers and flags each agentless passive
  * with a visible [who?]. No model, no paraphrase — it only subtracts spin
  * and points at what was hidden, so a reader can see the difference.
  */

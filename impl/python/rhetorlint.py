@@ -52,7 +52,7 @@ AGENTLESS_PASSIVE = re.compile(
 )
 
 # The ruleIds whose phrases `strip` may remove without breaking grammar.
-REMOVABLE = {"intensifier.loaded", "hedge.deniable"}
+REMOVABLE = {"intensifier.loaded"}
 
 
 def _matches_for(rule, text):

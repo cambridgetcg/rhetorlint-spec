@@ -38,7 +38,7 @@
     },
     "strip": {
       "type": "string",
-      "description": "Deterministic de-spun version: adverbial spin (intensifiers, deniable adverbs) removed and agentless passives flagged with [who?]. Verb-phrase hedges and other tells are left marked, not paraphrased. On-device, no model required."
+      "description": "Deterministic de-spun version: loaded intensifiers removed and agentless passives flagged with [who?]. Hedges and other tells are left marked, not paraphrased. On-device, no model required."
     },
     "rewrite": {
       "type": ["string", "null"],

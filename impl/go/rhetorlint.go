@@ -51,7 +51,7 @@ var agentlessPassive = regexp.MustCompile(
 	`(?i)\b(is|are|was|were|been|being|be)\s+(?:(?:\w+ly|often|never|always|still|already)\s+)?(\w+(?:ed|en)|` + irregularPP + `)\b`)
 var byFollows = regexp.MustCompile(`(?i)^\s+(?:(?:\w+ly|out|up|off|down|in|on|away|forward|together|aside|back)\s+)*by\b`)
 
-var removable = map[string]bool{"intensifier.loaded": true, "hedge.deniable": true}
+var removable = map[string]bool{"intensifier.loaded": true}
 
 // Rule mirrors one entry of rules.json. Fields not relevant to a rule's type
 // are simply absent in the JSON and stay at their zero value.

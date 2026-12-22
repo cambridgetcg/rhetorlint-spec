@@ -37,7 +37,7 @@ r.strip;        // "[who?] Mistakes were made."
 
 ### `strip(text, marks) → string`
 
-The deterministic, on-device de-spin: removes adverbial spin (intensifiers, deniable adverbs) and flags each agentless passive with `[who?]`. It subtracts spin; it does not paraphrase, so it never breaks a sentence's grammar. Verb-phrase hedges and structural tells are left *marked* for the reader to judge.
+The deterministic, on-device de-spin: removes loaded intensifiers and flags each agentless passive with `[who?]`. Hedges and attributions such as `may have been` and `allegedly` stay in the text, *marked* for the reader to judge, because deleting them can turn a possibility or someone's claim into a fact. Up to 0.1.2 `strip` deleted them: "He allegedly stole it." became "He stole it." It does not paraphrase, and it is a reading aid, not a guarantee of a meaning-preserving edit.
 
 ### `toSarif(result) → sarifLog` (`@rhetorlint/core/sarif`)
 
@@ -76,9 +76,9 @@ It performs no network request; the caller chooses whether and where to send the
 returned JSON-safe value. A signal marks visible language patterns only. It
 does not infer speaker intent, detect deception, or determine factual truth.
 
-### Covenant mirror before signing (forthcoming AgentTool SDK 0.14+)
+### Covenant mirror before signing (AgentTool SDK 0.14 or later)
 
-AgentTool SDK 0.13 does not have this hook. In 0.14+, `before_submit` receives
+From SDK 0.14, `before_submit` receives
 an isolated, frozen snapshot of the vow fields before signing or sending:
 
 ```js

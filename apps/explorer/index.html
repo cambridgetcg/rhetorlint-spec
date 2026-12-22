@@ -472,7 +472,7 @@
       <div class="card col-strip">
         <p class="sect-label">Strip &mdash; the de-spun text</p>
         <div class="strip-out" id="strip"></div>
-        <p class="strip-legend">Deterministic, no model: adverbial spin (intensifiers, deniable adverbs) is subtracted and each agentless passive is flagged with <span class="who">[who?]</span>. Verb-phrase hedges are left marked, not paraphrased &mdash; strip subtracts spin, it never rewrites for you.</p>
+        <p class="strip-legend">Deterministic, no model: loaded intensifiers are subtracted and each agentless passive is flagged with <span class="who">[who?]</span>. Verb-phrase hedges are left marked, not paraphrased &mdash; strip subtracts spin, it never rewrites for you.</p>
       </div>
 
     </div>
@@ -712,7 +712,7 @@
      ============================================================ */
   const SPEC_VERSION = "0.1";
   const NAME = "@rhetorlint/core";
-  const CORE_VERSION = "0.1.2";
+  const CORE_VERSION = "0.1.5";
 
   const NOT_PASSIVE = new Set([
     "tired", "glad", "aware", "worried", "excited", "interested", "scared",
@@ -772,7 +772,7 @@
     return m ? m.length : 0;
   }
 
-  const REMOVABLE = new Set(["intensifier.loaded", "hedge.deniable"]);
+  const REMOVABLE = new Set(["intensifier.loaded"]);
 
   function analyze(text, options) {
     options = options || {};
