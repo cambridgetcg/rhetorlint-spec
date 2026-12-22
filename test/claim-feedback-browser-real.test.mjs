@@ -334,9 +334,17 @@ test("the generated worksheet remains local and inert in a real browser", { time
 
   context.after(async () => {
     try { await cdp.send("Browser.close"); } catch {}
-    if (child.exitCode === null) child.kill("SIGTERM");
+    // Chrome writes to its profile until it exits, so wait for the exit before
+    // deleting the profile. Its helper processes can outlive it briefly: retry.
+    if (child.exitCode === null && child.signalCode === null) {
+      const exited = new Promise((resolve) => child.once("exit", resolve));
+      child.kill("SIGTERM");
+      const force = setTimeout(() => child.kill("SIGKILL"), 5_000);
+      await exited;
+      clearTimeout(force);
+    }
     await server.close();
-    rmSync(profile, { recursive: true, force: true });
+    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   });
 
   const { targetId } = await cdp.send("Target.createTarget", { url: "about:blank" });
