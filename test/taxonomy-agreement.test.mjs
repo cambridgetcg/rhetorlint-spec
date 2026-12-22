@@ -406,8 +406,8 @@ test("a known gap that now fires fails with 'remove known_gaps entry'", () => {
 });
 
 test("an undeclared plain mark fails, and so does a stale declaration", () => {
-  const undeclared = editTell("hedge.deniable", (t) => { delete t.examples[0].plain_also_marks; });
-  assert.match(plainProblems(undeclared, pack).problems.join("\n"), /undeclared mark agency-hiding\.deleted-subject "were exposed"/);
+  const undeclared = editTell("attribution.factive", (t) => { delete t.examples[0].plain_also_marks; });
+  assert.match(plainProblems(undeclared, pack).problems.join("\n"), /undeclared mark agency-hiding\.deleted-subject "was shelved"/);
   const stale = editTell("hedge.softener", (t) => {
     t.examples[0].plain_also_marks = [{ ruleId: "absolute.universal", actual: "never", status: "known-defect", tag: "O6", reason: "fixture" }];
   });

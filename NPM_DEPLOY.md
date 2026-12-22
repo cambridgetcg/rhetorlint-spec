@@ -94,7 +94,15 @@ regenerated explorer, door and dataset snapshot.
   An imperative clause-initial `Never` before a verb is also left unmarked
   (`Never share your password.`).
 
+- **SARIF advice, not a fix.** A result no longer carries `fixes`, and the
+  `SarifResult` type drops the field: an editor applying one pasted the rule's
+  advice over the marked words. The advice is now the rule's `help`.
+
 **Rules-en 0.2.1** is data only, with no new key.
+
+- Nine notes and five suggestions say what the phrase does or leaves out, not
+  why the writer chose it. No pattern, level, confidence or mark moves with
+  them.
 
 - Nine rules spell the smart apostrophe (U+2019) and the hyphens U+2010,
   U+2011 and U+2013 beside the ASCII ones.

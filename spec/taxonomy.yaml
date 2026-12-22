@@ -132,33 +132,32 @@ families:
 
       - id: hedge.softener
         semeval_technique: "Obfuscation, Intentional Vagueness, Confusion"   # organizers' page: "Obfuscation - vagueness or confusion"
-        what: "A soft qualifier that lowers a promise so it can quietly be denied later."
-        why_it_works: "It sounds like a commitment while committing to nothing; challenged, the speaker just points back at the hedge."
+        what: "A hedge — 'we believe', 'it seems', 'sort of', 'somewhat' — that can make a statement softer or less exact."
+        why_it_works: "Placed where a commitment was due, it can sound like a promise without being one. Honest uncertainty uses the same words, so the phrase alone cannot tell you which you are reading: look for whether the writer says what is still uncertain, and why."
         examples:
           - marked: "We believe this will fix the issue for most people"
             tell: "We believe"
-            plain: "This fixes the login bug. It does not fix the sync bug."
+            plain: "We tested this on the login bug and it held. We have not tested it on the sync bug."
           - marked: "We're reaching out to some affected users"
             tell: "reaching out to"
-            plain: "We emailed the 4,000 users whose records leaked."
+            plain: "We are emailing 4,000 users we know were affected. We have not finished checking for others."
         lineage: "SemEval-2023 · Manipulative Wording › Obfuscation, Intentional Vagueness, Confusion"
 
       - id: hedge.deniable
         semeval_technique: "Obfuscation, Intentional Vagueness, Confusion"
-        what: "A deniable modal — may / might / could + verb, or reportedly / allegedly — that leaves room to say you never actually promised."
-        why_it_works: "The modal manufactures plausible deniability: the claim was floated, never made, so no one can be held to it."
+        # The plain rewrite of a hedge must never state more than the writer
+        # knows. Until 2026-12 the first lesson here rewrote "may have been
+        # exposed" as "were exposed": the same step that made core 0.1.2's strip
+        # turn "He allegedly stole it." into "He stole it."
+        what: "A hedge — may / might / could + verb, or reportedly / allegedly — that can mark a possibility or someone else's claim rather than a settled fact."
+        why_it_works: "A floated claim can leave its impression with no one standing behind it. But a writer who does not know yet, or who reports an unproven allegation, needs these same words: take out 'allegedly' and an accusation becomes a finding. So ask what the hedge leaves open: what is known, what is not known yet, and who says so."
         examples:
           - marked: "Your data may have been exposed"
             tell: "may have been"
-            plain: "Your email address and password hash were exposed."
-            plain_also_marks:
-              - ruleId: agency-hiding.deleted-subject
-                actual: "were exposed"
-                status: correct
-                reason: "The rewrite keeps the breach passive the source never resolved: who exposed the data is not known here, and naming a doer would invent one. The mark is right; the reader should still ask who."
+            plain: "On 3 May we found that our customer table was readable without a password. We do not know yet whether anyone copied it; we will write to you by Friday with what we know."
           - marked: "The outage could potentially affect some regions"
             tell: "could potentially"
-            plain: "The outage took down EU-West and US-East for 40 minutes."
+            plain: "The outage is in EU-West. We do not know yet whether it will spread to US-East; the next update is at 14:00."
         lineage: "SemEval-2023 · Manipulative Wording › Obfuscation, Intentional Vagueness, Confusion"
 
       - id: weasel.attribution
@@ -168,7 +167,7 @@ families:
         # A NAMED authority ("Dr. X, a Nobel laureate, says") would instead be
         # SemEval's "Appeal to Authority" under the Justification parent — a
         # different, future tell. family and technique agree here on purpose.
-        what: "An appeal to an unnamed authority — the 'who says?' has been deleted."
+        what: "A claim credited to a source the phrase does not name — 'experts say', 'studies show'."
         why_it_works: "Borrowed authority you cannot check: a reader can't weigh a source they can't see, so the claim rides for free."
         examples:
           - marked: "Experts agree this is safe"
@@ -181,7 +180,7 @@ families:
 
       - id: lure.free-offer
         semeval_technique: "Exaggeration or Minimisation"
-        what: "A free-offer lure — 'absolutely free', 'no strings attached', 'everything you need' — wording that minimises the cost or inflates the bundle to rush the yes."
+        what: "A free-offer phrase — 'absolutely free', 'no strings attached', 'everything you need' — wording that says there is no cost, no risk or nothing missing, and leaves the terms out of the phrase."
         why_it_works: "'Free' switches off price scrutiny: with nothing apparently at stake, the reader stops asking what is actually being traded — attention, data, a later upsell."
         examples:
           - marked: "Get started absolutely free, no strings attached"
@@ -209,7 +208,7 @@ families:
         # nearest kin rather than inventing one — which keeps `technique` joinable
         # to a SemEval corpus at the cost of hiding this tell inside the
         # Obfuscation bucket. Group by `ruleId` to recover it.
-        what: "The shape of an apology with the substance removed — corporate boilerplate that performs concern without admitting a specific fault or naming a specific fix."
+        what: "A stock phrase of concern, commitment or apology — 'we take X seriously', 'we apologize for any inconvenience' — that on its own does not say what was done or what will be done."
         why_it_works: "It discharges the social debt of an apology while conceding nothing, so the reader's urge to be satisfied is met before any accountability lands."
         examples:
           - marked: "We take your security seriously and apologize for any inconvenience"
@@ -271,7 +270,7 @@ families:
 
       - id: insinuation.raises-questions
         semeval_technique: "Obfuscation, Intentional Vagueness, Confusion"
-        what: "A question-frame — 'raises serious questions about', 'questions swirl around' — the words assert that questions or doubts exist while the asker and the question itself are deleted."
+        what: "A question-frame — 'raises serious questions about', 'questions swirl around' — the words speak of questions or doubts, and leave out who is asking and what they ask."
         why_it_works: "An accusation with no accuser and no claim: nothing specific is stated, so nothing specific can be answered, while the shadow of the unstated question does the arguing."
         examples:
           - marked: "The filing raises serious questions about the timeline."
@@ -355,7 +354,7 @@ families:
         # False Dilemma; "obviously / everyone knows / undeniable" also brushes
         # SemEval's Conversation Killer (thought-terminating). RhetorLint marks the
         # visible absolute either way.
-        what: "An absolute — always / never / everyone / obviously / the only option — that claims more than anyone could know, or flattens the choices to one."
+        what: "An absolute — always / never / everyone / obviously / the only option — that leaves no room for exceptions or doubt, or flattens the choices to one."
         why_it_works: "A universal can't be argued with in detail, and 'everyone knows' reframes disagreement as ignorance; 'no other choice' simply deletes the alternatives from view."
         examples:
           - marked: "Everyone knows this is the only option"
@@ -441,7 +440,7 @@ families:
 
       - id: deflection.whataboutism
         semeval_technique: "Whataboutism"
-        what: "Answering a charge by pointing at someone else's fault instead of the question in front of you."
+        what: "A phrase that can shift the topic — 'what about', 'the real issue is' — such as answering a charge by pointing at someone else's fault."
         why_it_works: "It swaps accountability for a hypocrisy contest: if 'they do it too', your original question suddenly feels unfair rather than unanswered."
         examples:
           - marked: "What about our competitors' leaks?"
@@ -542,7 +541,7 @@ families:
 
       - id: urgency.appeal-to-time
         semeval_technique: "Appeal to Time"
-        what: "Manufactured urgency — 'act now', 'limited time', 'last chance' — pressure to decide before you can weigh the decision."
+        what: "A time-pressure phrase — 'act now', 'limited time', 'last chance' — that says to act soon, or that time or stock is short."
         why_it_works: "A ticking clock converts deliberation into loss-aversion: the cost of thinking feels like the cost of missing out, so the thinking gets skipped."
         examples:
           - marked: "Act now — this offer won't last!"

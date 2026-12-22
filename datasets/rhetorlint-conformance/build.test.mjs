@@ -79,7 +79,7 @@ test("the snapshot is all 76 conformance cases and no invented training split", 
       marks: CORPUS.cases[index].marks,
     });
     assert.equal(row.provenance.source_repository, "https://github.com/cambridgetcg/rhetorlint-spec");
-    assert.equal(row.provenance.source_revision, "fcc205e42d9857e05b668c5ff7847f8ffba0930e");
+    assert.equal(row.provenance.source_revision, "2b730e0d9921e243661c3388c1b5198461812e51");
     assert.equal(row.provenance.source_case_index, index);
     assert.equal(row.provenance.independent_human_labels, false);
     assert.equal(row.provenance.input_ascii, true);
@@ -158,7 +158,7 @@ test("the release states its public status, decision, review and authority apart
   assert.equal(SOURCE_MANIFEST_SCHEMA, "rhetorlint.conformance-source-manifest/0.2");
   assert.equal(manifest.status, "public-release");
   assert.equal(sourceManifest.status, "public-release");
-  assert.equal(sourceManifest.source_repository.visibility_at_release, "private");
+  assert.equal(sourceManifest.source_repository.visibility_at_release, "public");
 
   const review = sourceManifest.input_provenance.project_authorship_review;
   assert.equal(
@@ -245,7 +245,8 @@ test("the card is valid Hub metadata and says what is true once public", async (
     "Claude Code, an AI agent, judged that the 7 to 10 stock words these cases share with the measurement items are too short to carry the items' share-alike terms, so the MIT offer that covers the repository's conformance fixture covers these cases too; that is an AI agent's reasoning, not a licence grant.",
     "On 2026-10-20, Claude Code, an AI agent, reviewed all 76 inputs",
     "That is one AI agent's review, not a legal opinion",
-    "`github.com/cambridgetcg/rhetorlint-spec`, which is not public at present. URLs in the rows, schema and manifests that name it are identifiers; they do not open while it is private.",
+    "`github.com/cambridgetcg/rhetorlint-spec`, which was public when this snapshot was built.",
+    "the maintainer has not decided a release of the snapshot that carries them.",
     "The source repository was public for a time before this release, so models may already have seen many of these inputs, and this public release can carry them into later training data.",
     `published on npm as \`${RULES.id}@${RULES.version}\` and \`${CORE_PACKAGE.name}@${CORE_PACKAGE.version}\`, whose \`rules.json\` and \`index.mjs\` match the SHA-256 digests in \`metadata/source-manifest.json\``,
     "The builder makes no network request, creates no Hugging Face repository, and runs no model or training; `manifest.json`'s `effects` describe the build alone.",

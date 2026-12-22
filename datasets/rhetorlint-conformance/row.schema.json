@@ -156,7 +156,7 @@
         },
         "source_revision": {
           "type": "string",
-          "enum": ["fcc205e42d9857e05b668c5ff7847f8ffba0930e"]
+          "enum": ["2b730e0d9921e243661c3388c1b5198461812e51"]
         },
         "source_path": { "type": "string", "enum": ["conformance/cases.json"] },
         "source_case_index": { "type": "integer", "minimum": 0, "maximum": 1000000 },

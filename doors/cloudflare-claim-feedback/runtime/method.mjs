@@ -12,7 +12,7 @@ export default {
   "rules": {
     "id": "@rhetorlint/rules-en",
     "version": "0.2.1",
-    "source_sha256": "sha256:b2201836c8d0050600066215fa73bb93fb1560f7bec54c35a7d4a87dd28f000a"
+    "source_sha256": "sha256:c78295cc432fca3691fd08eda922eaa3d84fd745beaa45dcf702b4d06d3a2e45"
   },
   "packet_projection": {
     "schema": "claim-feedback.packet/0.2",

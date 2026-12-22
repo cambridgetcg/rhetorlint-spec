@@ -18,11 +18,11 @@
           "actual": "We take your privacy extremely seriously",
           "start": 0,
           "end": 40,
-          "note": "rehearsed contrition — the shape of an apology with the substance removed",
+          "note": "a stock phrase of concern, commitment or apology — on its own it does not say what was done or what will be done",
           "confidence": 0.7,
           "level": "warning",
           "expected": [
-            "(say the specific thing you did wrong and the specific thing you will do)"
+            "(say what happened, what you did, and what you will do)"
           ]
         },
         {
@@ -60,11 +60,11 @@
           "actual": "reaching out to",
           "start": 86,
           "end": 101,
-          "note": "a hedge — lowers a promise you can later deny",
+          "note": "often a hedge — can make the statement softer or less exact; honest writers use these words too",
           "confidence": 0.55,
           "level": "info",
           "expected": [
-            "(say the concrete commitment, or drop the claim)"
+            "(say exactly what is meant; if something is uncertain, say what)"
           ]
         }
       ]
@@ -84,11 +84,11 @@
           "actual": "Everyone",
           "start": 0,
           "end": 8,
-          "note": "an absolute — claims more than anyone could actually know",
+          "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(qualify: how often, who exactly, how certain)"
+            "(if there are exceptions or doubts, name them; if there are none, say how you know)"
           ]
         },
         {
@@ -98,11 +98,11 @@
           "actual": "but what about",
           "start": 36,
           "end": 50,
-          "note": "a deflection — points away from the question just asked",
+          "note": "a phrase that can shift the topic — if a question came before it, check whether that question was answered",
           "confidence": 0.6,
           "level": "note",
           "expected": [
-            "(answer the original question first)"
+            "(if a question was asked, answer it first)"
           ]
         },
         {
@@ -112,7 +112,7 @@
           "actual": "Studies show",
           "start": 67,
           "end": 79,
-          "note": "an unnamed authority — 'who says?' is deleted (a named source would instead be SemEval's Appeal to Authority, under Justification)",
+          "note": "an unnamed source — these words alone do not say who; check whether a name or reference stands nearby",
           "confidence": 0.65,
           "level": "note",
           "expected": [
@@ -163,11 +163,11 @@
           "actual": "might have possibly",
           "start": 11,
           "end": 30,
-          "note": "a deniable modal — leaves room to say you never promised",
+          "note": "often a hedge — can mark a possibility or someone else's claim rather than a settled fact; honest uncertainty uses the same words",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(state what you know, and what you don't)"
+            "(say what is known, what is not known yet, and who says so)"
           ]
         },
         {
@@ -177,11 +177,11 @@
           "actual": "allegedly",
           "start": 39,
           "end": 48,
-          "note": "a deniable modal — leaves room to say you never promised",
+          "note": "often a hedge — can mark a possibility or someone else's claim rather than a settled fact; honest uncertainty uses the same words",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(state what you know, and what you don't)"
+            "(say what is known, what is not known yet, and who says so)"
           ]
         }
       ]
@@ -239,7 +239,7 @@
           "actual": "It is widely believed",
           "start": 0,
           "end": 21,
-          "note": "an unnamed authority — 'who says?' is deleted (a named source would instead be SemEval's Appeal to Authority, under Justification)",
+          "note": "an unnamed source — these words alone do not say who; check whether a name or reference stands nearby",
           "confidence": 0.65,
           "level": "note",
           "expected": [
@@ -253,7 +253,7 @@
           "actual": "experts agree",
           "start": 27,
           "end": 40,
-          "note": "an unnamed authority — 'who says?' is deleted (a named source would instead be SemEval's Appeal to Authority, under Justification)",
+          "note": "an unnamed source — these words alone do not say who; check whether a name or reference stands nearby",
           "confidence": 0.65,
           "level": "note",
           "expected": [
@@ -277,11 +277,11 @@
           "actual": "obviously",
           "start": 8,
           "end": 17,
-          "note": "an absolute — claims more than anyone could actually know",
+          "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(qualify: how often, who exactly, how certain)"
+            "(if there are exceptions or doubts, name them; if there are none, say how you know)"
           ]
         },
         {
@@ -291,11 +291,11 @@
           "actual": "there is no question",
           "start": 35,
           "end": 55,
-          "note": "an absolute — claims more than anyone could actually know",
+          "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(qualify: how often, who exactly, how certain)"
+            "(if there are exceptions or doubts, name them; if there are none, say how you know)"
           ]
         }
       ]
@@ -315,11 +315,11 @@
           "actual": "We sincerely apologize for any",
           "start": 0,
           "end": 30,
-          "note": "rehearsed contrition — the shape of an apology with the substance removed",
+          "note": "a stock phrase of concern, commitment or apology — on its own it does not say what was done or what will be done",
           "confidence": 0.7,
           "level": "warning",
           "expected": [
-            "(say the specific thing you did wrong and the specific thing you will do)"
+            "(say what happened, what you did, and what you will do)"
           ]
         }
       ]
@@ -339,7 +339,7 @@
           "actual": "ACT NOW",
           "start": 0,
           "end": 7,
-          "note": "manufactured urgency — pressure to act before you can weigh it",
+          "note": "a time-pressure phrase — says to act soon, or that time or stock is short; look for the exact deadline and the reason for it",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -367,11 +367,11 @@
           "actual": "forever",
           "start": 28,
           "end": 35,
-          "note": "an absolute — claims more than anyone could actually know",
+          "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(qualify: how often, who exactly, how certain)"
+            "(if there are exceptions or doubts, name them; if there are none, say how you know)"
           ]
         },
         {
@@ -381,7 +381,7 @@
           "actual": "Limited time",
           "start": 37,
           "end": 49,
-          "note": "manufactured urgency — pressure to act before you can weigh it",
+          "note": "a time-pressure phrase — says to act soon, or that time or stock is short; look for the exact deadline and the reason for it",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -395,7 +395,7 @@
           "actual": "absolutely free",
           "start": 51,
           "end": 66,
-          "note": "a free-offer lure — minimises the cost or inflates the bundle to rush the yes",
+          "note": "a phrase that says no cost, no risk, no catch or nothing left out — any terms or limits are not in the phrase itself",
           "confidence": 0.55,
           "level": "info",
           "expected": [
@@ -409,7 +409,7 @@
           "actual": "no strings attached",
           "start": 68,
           "end": 87,
-          "note": "a free-offer lure — minimises the cost or inflates the bundle to rush the yes",
+          "note": "a phrase that says no cost, no risk, no catch or nothing left out — any terms or limits are not in the phrase itself",
           "confidence": 0.55,
           "level": "info",
           "expected": [
@@ -460,11 +460,11 @@
           "actual": "every time",
           "start": 9,
           "end": 19,
-          "note": "an absolute — claims more than anyone could actually know",
+          "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(qualify: how often, who exactly, how certain)"
+            "(if there are exceptions or doubts, name them; if there are none, say how you know)"
           ]
         },
         {
@@ -474,11 +474,11 @@
           "actual": "without exception",
           "start": 21,
           "end": 38,
-          "note": "an absolute — claims more than anyone could actually know",
+          "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(qualify: how often, who exactly, how certain)"
+            "(if there are exceptions or doubts, name them; if there are none, say how you know)"
           ]
         }
       ]
@@ -622,7 +622,7 @@
           "actual": "raises serious questions about",
           "start": 11,
           "end": 41,
-          "note": "a question-frame — the words assert that questions or doubts exist while the asker and the question itself are deleted",
+          "note": "a question-frame — the words speak of questions or doubts; who is asking, and what they ask, is not in the phrase",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -818,7 +818,7 @@
           "actual": "Sources claim",
           "start": 0,
           "end": 13,
-          "note": "an unnamed authority — 'who says?' is deleted (a named source would instead be SemEval's Appeal to Authority, under Justification)",
+          "note": "an unnamed source — these words alone do not say who; check whether a name or reference stands nearby",
           "confidence": 0.65,
           "level": "note",
           "expected": [
@@ -866,7 +866,7 @@
           "actual": "has been widely described as",
           "start": 9,
           "end": 37,
-          "note": "an unnamed authority — 'who says?' is deleted (a named source would instead be SemEval's Appeal to Authority, under Justification)",
+          "note": "an unnamed source — these words alone do not say who; check whether a name or reference stands nearby",
           "confidence": 0.65,
           "level": "note",
           "expected": [
@@ -904,7 +904,7 @@
           "actual": "Experts noted",
           "start": 0,
           "end": 13,
-          "note": "an unnamed authority — 'who says?' is deleted (a named source would instead be SemEval's Appeal to Authority, under Justification)",
+          "note": "an unnamed source — these words alone do not say who; check whether a name or reference stands nearby",
           "confidence": 0.65,
           "level": "note",
           "expected": [
@@ -1012,11 +1012,11 @@
           "actual": "Guaranteed",
           "start": 0,
           "end": 10,
-          "note": "an absolute — claims more than anyone could actually know",
+          "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(qualify: how often, who exactly, how certain)"
+            "(if there are exceptions or doubts, name them; if there are none, say how you know)"
           ]
         }
       ]
@@ -1036,11 +1036,11 @@
           "actual": "guaranteed",
           "start": 9,
           "end": 19,
-          "note": "an absolute — claims more than anyone could actually know",
+          "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(qualify: how often, who exactly, how certain)"
+            "(if there are exceptions or doubts, name them; if there are none, say how you know)"
           ]
         }
       ]
@@ -1060,11 +1060,11 @@
           "actual": "Never",
           "start": 0,
           "end": 5,
-          "note": "an absolute — claims more than anyone could actually know",
+          "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(qualify: how often, who exactly, how certain)"
+            "(if there are exceptions or doubts, name them; if there are none, say how you know)"
           ]
         }
       ]
@@ -1156,11 +1156,11 @@
           "actual": "may have been",
           "start": 4,
           "end": 17,
-          "note": "a deniable modal — leaves room to say you never promised",
+          "note": "often a hedge — can mark a possibility or someone else's claim rather than a settled fact; honest uncertainty uses the same words",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(state what you know, and what you don't)"
+            "(say what is known, what is not known yet, and who says so)"
           ]
         },
         {
@@ -1380,11 +1380,11 @@
           "actual": "guaranteed",
           "start": 8,
           "end": 18,
-          "note": "an absolute — claims more than anyone could actually know",
+          "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(qualify: how often, who exactly, how certain)"
+            "(if there are exceptions or doubts, name them; if there are none, say how you know)"
           ]
         }
       ]
@@ -1488,11 +1488,11 @@
           "actual": "never",
           "start": 14,
           "end": 19,
-          "note": "an absolute — claims more than anyone could actually know",
+          "note": "an absolute — taken alone, it leaves no room for exceptions or doubt",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(qualify: how often, who exactly, how certain)"
+            "(if there are exceptions or doubts, name them; if there are none, say how you know)"
           ]
         }
       ]
@@ -1512,11 +1512,11 @@
           "actual": "may have been",
           "start": 29,
           "end": 42,
-          "note": "a deniable modal — leaves room to say you never promised",
+          "note": "often a hedge — can mark a possibility or someone else's claim rather than a settled fact; honest uncertainty uses the same words",
           "confidence": 0.6,
           "level": "info",
           "expected": [
-            "(state what you know, and what you don't)"
+            "(say what is known, what is not known yet, and who says so)"
           ]
         },
         {

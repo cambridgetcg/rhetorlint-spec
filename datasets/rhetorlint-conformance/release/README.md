@@ -20,7 +20,7 @@ configs:
 # RhetorLint Conformance Evaluation
 
 76 exact cases derived from RhetorLint's committed conformance
-fixture. The JSONL shard digest is `sha256:410e7ed96ea1b69c05d83a11970c3f6b3729e658c43dd18a5ea036861d77ada7`.
+fixture. The JSONL shard digest is `sha256:50672c326c0c007e8e0bec4318b28fe084b7e5e872ddd99e07b2e9024fcebe7c`.
 
 ## What the rows support
 
@@ -59,12 +59,12 @@ On 2026-10-20, Claude Code, an AI agent, reviewed all 76 inputs for
 origin, personal data, claims about named parties and unfit content, and found
 nothing that blocks a public MIT release. That is one AI agent's review, not a
 legal opinion; `metadata/source-manifest.json` records its scope, method,
-notes and limits.
+notes and limits. Notes and suggestions reworded on 2026-12-22 were read separately;
+the maintainer has not decided a release of the snapshot that carries them.
 
-The locked source is revision `fcc205e42d9857e05b668c5ff7847f8ffba0930e` of
-`github.com/cambridgetcg/rhetorlint-spec`, which is not public at present.
-URLs in the rows, schema and manifests that name it are identifiers; they do
-not open while it is private. Its rule pack and engine are published on npm as
+The locked source is revision `2b730e0d9921e243661c3388c1b5198461812e51` of
+`github.com/cambridgetcg/rhetorlint-spec`, which was public when this snapshot
+was built. Its rule pack and engine are published on npm as
 `@rhetorlint/rules-en@0.2.1` and `@rhetorlint/core@0.1.4`, whose `rules.json` and `index.mjs` match the SHA-256
 digests in `metadata/source-manifest.json`.
 The stored technique names follow the project's documented SemEval-2023 to
