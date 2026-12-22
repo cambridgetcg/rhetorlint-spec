@@ -679,12 +679,18 @@ test("line and column agree with a plain count on every mark", () => {
 });
 
 test("a long text does not stall the engine", () => {
-  // Before 0.2.0, 400 KB took over 7 s and 200,000 spaces about 16 s. The limit
-  // is generous on purpose: it catches a stall, not a slow machine.
-  const started = performance.now();
-  analyze("We take your privacy extremely seriously, and mistakes were made.\n".repeat(6000), { rules: RULES });
-  analyze(`It is${" ".repeat(200000)}extremely good.`, { rules: RULES });
-  assert.ok(performance.now() - started < 5000);
+  // Each took about 10 s or more before 0.2.0 and takes well under 0.1 s now, so
+  // the limit tells a stall from a busy machine. Neither is edited much by strip,
+  // whose one splice per mark still costs more on longer texts.
+  for (const [what, text, tells] of [
+    ["many marks on many lines", "Everyone knows this works.\n".repeat(20000), 20000],
+    ["a run of spaces before a removed word", `Total${" ".repeat(200000)}was extremely high.`, 1]
+  ]) {
+    const started = performance.now();
+    assert.equal(analyze(text, { rules: RULES }).density.tells, tells);
+    const seconds = (performance.now() - started) / 1000;
+    assert.ok(seconds < 5, `${what}: ${seconds.toFixed(1)} s`);
+  }
 });
 
 test("toSarif names the file it is given, and refuses an empty name", () => {
