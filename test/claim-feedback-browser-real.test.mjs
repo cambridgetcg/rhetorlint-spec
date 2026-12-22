@@ -334,9 +334,33 @@ test("the generated worksheet remains local and inert in a real browser", { time
 
   context.after(async () => {
     try { await cdp.send("Browser.close"); } catch {}
-    if (child.exitCode === null) child.kill("SIGTERM");
+    // Chrome writes to its profile until it exits, so wait for the exit before
+    // deleting the profile.
+    if (child.exitCode === null && child.signalCode === null) {
+      const exited = new Promise((resolve) => child.once("exit", resolve));
+      child.kill("SIGTERM");
+      const force = setTimeout(() => child.kill("SIGKILL"), 5_000);
+      await exited;
+      clearTimeout(force);
+    }
     await server.close();
-    rmSync(profile, { recursive: true, force: true });
+    // Its helper processes can outlive it and still write, so delete in whole
+    // passes: on Node 20, rmSync's maxRetries repeats only the last rmdir, and
+    // one late file defeats every retry. A leftover folder is not a failure of
+    // the worksheet, so after ten seconds say so and move on.
+    const giveUp = Date.now() + 10_000;
+    for (;;) {
+      try {
+        rmSync(profile, { recursive: true, force: true });
+        break;
+      } catch (error) {
+        if (Date.now() > giveUp) {
+          context.diagnostic(`left ${profile} behind: ${error.code}`);
+          break;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+    }
   });
 
   const { targetId } = await cdp.send("Target.createTarget", { url: "about:blank" });
