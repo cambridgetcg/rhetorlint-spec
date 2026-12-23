@@ -19,10 +19,12 @@ export function toSarif(result, options = {}) {
       byRule.set(m.ruleId, {
         id: m.ruleId,
         name: m.ruleId.replace(/[.-]/g, "_"),
+        // Code scanning asks for all three texts on every rule.
         shortDescription: { text: m.note || m.ruleId },
+        fullDescription: { text: m.note || m.ruleId },
         // Guidance, not a `fixes` entry: `expected` tells a writer what to say,
         // and an editor would paste it over the phrase it marks.
-        ...(m.expected && m.expected.length ? { help: { text: m.expected.join(" ") } } : {}),
+        help: { text: (m.expected && m.expected.join(" ")) || m.note || m.ruleId },
         properties: { family: m.family, technique: m.technique || null }
       });
     }

@@ -738,7 +738,7 @@
         "detector": "agentless-passive",
         "level": "note",
         "confidence": 0.6,
-        "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+        "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
         "expected": [
           "(name who did it: 'I/we + verb')"
         ]
@@ -770,7 +770,7 @@
         "type": "lexical",
         "level": "info",
         "confidence": 0.6,
-        "note": "an editorializing stance marker — instructs the reader how to judge the fact before the fact arrives",
+        "note": "often an editorializing stance marker — can tell the reader how to judge the fact",
         "terms": [
           "it should be noted",
           "it is worth noting",
@@ -893,7 +893,7 @@
         "type": "pattern",
         "level": "info",
         "confidence": 0.55,
-        "note": "combat framing — wording that stages a disagreement as an attack scene; the violence lives in the verb, not in any reported act",
+        "note": "often combat framing — can stage a disagreement as an attack; if the text reports real violence, the words are plain",
         "pattern": "\\b(?:rip|rips|ripped|ripping)\\s+into\\b|\\b(?:lash|lashes|lashed|lashing)\\s+out\\s+at\\b|\\b(?:hit|hits|hitting)\\s+(?:out|back)\\s+at\\b|\\b(?:fire|fires|fired|firing)\\s+back\\s+at\\b|\\b(?:clap|claps|clapped|clapping)\\s+back\\s+at\\b|\\b(?:spark|sparks|sparked|sparking)\\s+(?:outrage|fury|backlash)\\b",
         "expected": [
           "(report the speech act: said, criticized, responded — and quote what was actually said)"
@@ -906,7 +906,7 @@
         "type": "pattern",
         "level": "note",
         "confidence": 0.7,
-        "note": "an exonerative formula — the deed is in the sentence but the doer is not ('an officer-involved shooting' names no one who shot)",
+        "note": "often an exonerative formula — these words do not say who did what; check whether the text does",
         "pattern": "\\b(?:officer|police|deputy|trooper)[-‐‑– ]involved\\s+(?:shooting|incident)s?\\b|\\b(?:altercation|scuffle)s?\\s+ensued\\b|\\bscuffles?\\s+broke\\s+out\\b|\\bshots?\\s+rang\\s+out\\b|\\buse[-‐‑– ]of[-‐‑– ]force\\s+incidents?\\b",
         "expected": [
           "(name the actor and the act: 'an officer shot him', not 'an officer-involved shooting')"
@@ -1290,8 +1290,16 @@
 
   function isObject(value) {
     if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
+    // A plain object from any realm: Jest and Vitest's vm pools hand over packs
+    // whose Object.prototype is not this module's.
     const prototype = Object.getPrototypeOf(value);
-    return prototype === Object.prototype || prototype === null;
+    return prototype === null || Object.getPrototypeOf(prototype) === null;
+  }
+
+  /** The pack inside `import * as rules`, which bundlers and tsc wrap as { default: pack }. */
+  function unwrapNamespace(value) {
+    const inner = value?.default;
+    return Array.isArray(inner?.rules) ? inner : value;
   }
 
   function invalidPack(path, message) {
@@ -1332,7 +1340,8 @@
 
   function snapshotDataObject(value, path) {
     if (!isObject(value)) return value;
-    const snapshot = {};
+    // No prototype, so a field named __proto__ is refused like any other.
+    const snapshot = Object.create(null);
     for (const key of Reflect.ownKeys(value)) {
       if (typeof key !== "string") {
         invalidPack(path, "symbol properties are not supported");
@@ -1616,7 +1625,13 @@
   }
 
   function isNegator(word) {
-    const w = asciiLower(word).replace(/^['\u2019]+|['\u2019]+$/g, "");
+    // By hand: a regex would retry a long run of apostrophes from every one of them.
+    const quote = (i) => word[i] === "'" || word[i] === "\u2019";
+    let from = 0;
+    let to = word.length;
+    while (from < to && quote(from)) from++;
+    while (to > from && quote(to - 1)) to--;
+    const w = asciiLower(word.slice(from, to));
     return NEGATORS.has(w) || w.endsWith("n't") || w.endsWith("n\u2019t");
   }
 
@@ -1657,9 +1672,9 @@
    * everyone") is a disclaimer, the opposite of an overclaim; a clause-initial
    * "Never" before a lowercase verb ("Never share your password.") is advice to
    * the reader, not a claim about what never happens. Neither is marked. The
-   * guard lives in the engine, beside REMOVABLE, because a new pack key would
-   * make an older core reject the whole pack; spec/taxonomy.yaml declares it as
-   * guard_examples, which test/taxonomy-agreement.test.mjs holds the engine to.
+   * guard lives in the engine, beside REMOVABLE, so the pack format is unchanged;
+   * spec/taxonomy.yaml declares it as guard_examples, which
+   * test/taxonomy-agreement.test.mjs holds the engine to.
    */
   const NEGATION_SCOPED = new Set(["absolute.universal"]);
 
@@ -1736,12 +1751,13 @@
     }
     // Read each option once so accessor-backed option bags cannot change the
     // selected pack, locale, or adapter between validation and use.
-    const inputPack = options.rules;
-    const requestedLocale = options.locale;
+    const inputPack = unwrapNamespace(options.rules);
+    const givenLocale = options.locale;
+    const requestedLocale = givenLocale === null || givenLocale === "" ? undefined : givenLocale;
     const rewriteAdapter = options.rewrite;
     if (
       requestedLocale !== undefined &&
-      (typeof requestedLocale !== "string" || requestedLocale.length === 0 ||
+      (typeof requestedLocale !== "string" ||
         requestedLocale.length > MAX_LOCALE_CHARS || !LOCALE.test(requestedLocale))
     ) {
       throw new TypeError(

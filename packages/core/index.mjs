@@ -310,8 +310,16 @@ function escapeRegExp(s) {
 
 function isObject(value) {
   if (value === null || typeof value !== "object" || Array.isArray(value)) return false;
+  // A plain object from any realm: Jest and Vitest's vm pools hand over packs
+  // whose Object.prototype is not this module's.
   const prototype = Object.getPrototypeOf(value);
-  return prototype === Object.prototype || prototype === null;
+  return prototype === null || Object.getPrototypeOf(prototype) === null;
+}
+
+/** The pack inside `import * as rules`, which bundlers and tsc wrap as { default: pack }. */
+function unwrapNamespace(value) {
+  const inner = value?.default;
+  return Array.isArray(inner?.rules) ? inner : value;
 }
 
 function invalidPack(path, message) {
@@ -352,7 +360,8 @@ function exactKeys(value, allowed, path) {
 
 function snapshotDataObject(value, path) {
   if (!isObject(value)) return value;
-  const snapshot = {};
+  // No prototype, so a field named __proto__ is refused like any other.
+  const snapshot = Object.create(null);
   for (const key of Reflect.ownKeys(value)) {
     if (typeof key !== "string") {
       invalidPack(path, "symbol properties are not supported");
@@ -636,7 +645,13 @@ function isGuardWordChar(code) {
 }
 
 function isNegator(word) {
-  const w = asciiLower(word).replace(/^['\u2019]+|['\u2019]+$/g, "");
+  // By hand: a regex would retry a long run of apostrophes from every one of them.
+  const quote = (i) => word[i] === "'" || word[i] === "\u2019";
+  let from = 0;
+  let to = word.length;
+  while (from < to && quote(from)) from++;
+  while (to > from && quote(to - 1)) to--;
+  const w = asciiLower(word.slice(from, to));
   return NEGATORS.has(w) || w.endsWith("n't") || w.endsWith("n\u2019t");
 }
 
@@ -677,9 +692,9 @@ function negatedAt(text, offset, commaEndsScope = false) {
  * everyone") is a disclaimer, the opposite of an overclaim; a clause-initial
  * "Never" before a lowercase verb ("Never share your password.") is advice to
  * the reader, not a claim about what never happens. Neither is marked. The
- * guard lives in the engine, beside REMOVABLE, because a new pack key would
- * make an older core reject the whole pack; spec/taxonomy.yaml declares it as
- * guard_examples, which test/taxonomy-agreement.test.mjs holds the engine to.
+ * guard lives in the engine, beside REMOVABLE, so the pack format is unchanged;
+ * spec/taxonomy.yaml declares it as guard_examples, which
+ * test/taxonomy-agreement.test.mjs holds the engine to.
  */
 const NEGATION_SCOPED = new Set(["absolute.universal"]);
 
@@ -756,12 +771,13 @@ export function analyze(text, options = {}) {
   }
   // Read each option once so accessor-backed option bags cannot change the
   // selected pack, locale, or adapter between validation and use.
-  const inputPack = options.rules;
-  const requestedLocale = options.locale;
+  const inputPack = unwrapNamespace(options.rules);
+  const givenLocale = options.locale;
+  const requestedLocale = givenLocale === null || givenLocale === "" ? undefined : givenLocale;
   const rewriteAdapter = options.rewrite;
   if (
     requestedLocale !== undefined &&
-    (typeof requestedLocale !== "string" || requestedLocale.length === 0 ||
+    (typeof requestedLocale !== "string" ||
       requestedLocale.length > MAX_LOCALE_CHARS || !LOCALE.test(requestedLocale))
   ) {
     throw new TypeError(

@@ -40,7 +40,8 @@ export interface RhetorLintSarifLog {
           id: string;
           name: string;
           shortDescription: { text: string };
-          help?: { text: string };
+          fullDescription: { text: string };
+          help: { text: string };
           properties: { family: string; technique: string | null };
         }>;
       };

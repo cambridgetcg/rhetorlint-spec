@@ -35,21 +35,21 @@ The three packages that publish (nothing else does):
 
 Core 0.2.0 is the current floor for the coordinated 0.2.0 CLI and rules-en
 0.2.1. Rules-en 0.2.1 adds no pack key, so core 0.1.x still
-parses it, but its agency note ("a past-tense passive of a fault,
-breach, concealment or decision verb") describes the 0.2.0 accountable-passive
-detector. An older core would put that note on its old, wider marks
+parses it, but its agency note ("a past-tense passive of an act someone may
+have to answer for") describes the 0.2.0 accountable-passive detector. An older core would put that note on its old, wider marks
 ("Shipments are often delayed", "The soup can be frozen"), a label that is
 false for each of them. Release core before rules-en: with rules-en 0.2.1 live
 and no core that meets its peer, npm can remove the core a project has and
-still exit 0. `plan` checks the CLI's dependencies, not this peer.
+still exit 0. `plan` refuses that order: it checks this peer as well as the
+CLI's dependencies.
 
 ### Core 0.2.0 + rules-en 0.2.1 + cli 0.2.0 — prepared, not published
 
 Prepared on `motifs/honest-marks` and `packages/0.2.0`. The letter of 2026-10-19,
 `HANDOFF-PUBLISH-2026-10-19.md`, is a record: its publish and deprecate commands
-name core 0.1.4 and are superseded by this file. On 2026-12-22 npm had core and
-rules-en 0.1.0–0.1.2 and cli 0.1.0–0.1.1. Rules-en 0.2.0 was never published, so
-0.2.1 carries it too.
+name core 0.1.4 and are superseded by this file. On 2026-12-23 npm had core
+0.1.0–0.1.2 and 0.1.5, rules-en 0.1.0–0.1.2 and cli 0.1.0–0.1.1. Rules-en 0.2.0
+was never published, so 0.2.1 carries it too.
 
 **The numbers.** This engine was numbered 0.1.3 and then 0.1.4 while it was
 prepared, and tags `v0.1.3-rules-0.2.0` and `core-v0.1.3` name earlier states
@@ -106,20 +106,22 @@ hands a rewrite adapter detached marks. It also brings:
 **Rules-en 0.2.1** adds no pack key. It ships TypeScript types for the pack, for
 `import` and `require`, and its README says how to load it.
 
-- Nine notes and five suggestions say what the phrase does or leaves out, not
-  why the writer chose it. No pattern, level, confidence or mark moves with
-  them.
-
+- Eleven rules are new since 0.1.2, and `weasel.attribution` reads more words.
+  `docs/upgrading-from-0.1.md` lists them with everything else a 0.1 user will
+  notice; use it for the GitHub release notes.
+- The notes and suggestions say what the phrase does or leaves out, not why the
+  writer chose it. No pattern, level, confidence or mark moves with them.
 - Nine rules spell the smart apostrophe (U+2019) and the hyphens U+2010,
   U+2011 and U+2013 beside the ASCII ones.
-- The agency rule's note now reads "a past-tense passive of a fault, breach,
-  concealment or decision verb". Its level falls from `warning` to `note`, and
+- The agency rule's note now reads "a past-tense passive of an act someone may
+  have to answer for". Its level falls from `warning` to `note`, and
   its confidence from 0.7 to 0.6.
 - The optional peer rises to `@rhetorlint/core >=0.2.0`. Bump core and
   rules-en together. With core 0.1.2 pinned (fomoengine and
   `@agenttool/browser` pin it), `npm i @rhetorlint/rules-en` fails with
   ERESOLVE on this peer's range. Forced (`--legacy-peer-deps`, `--force`), or
-  under an installer that only warns on peers, every old passive mark carries
+  under an installer that only warns on peers (pnpm, Yarn 4) or says nothing
+  (Yarn 1, Bun), every old passive mark carries
   the 0.2.1 note: on core 0.1.2, "Shipments are often delayed.", "The soup can
   be frozen." and "Your account was closed last week." all draw it.
 
@@ -134,7 +136,9 @@ passes what it did not check, so some green jobs will turn red:
   file, all about a file called `source`;
 - `--json` prints an array when two or more files are named, whatever could be
   read. A failed gate also says so on stderr under `--json` and `--sarif`;
-- a bad rule pack is one line, not a stack trace, and `| head` is not a crash.
+- a bad rule pack is one line, not a stack trace, and `| head` is not a crash. A
+  rule pack must be UTF-8 too, and a report that cannot be written exits 2, not 1;
+- a byte order mark is dropped, so `--json` offsets count from after it.
 
 `cli@0.1.1` stays on core `^0.1.2`, so its users get core 0.1.5 and neither the
 closed validation nor the narrower agency marks until they install 0.2.0.
@@ -172,8 +176,9 @@ mark is one `[who?]`" reading of the table holds from core 0.1.3 on.
   items the SARIF warnings fall from 379 to 2.
 - **CLI output.** The human report prints the new agency note, and `--json`
   carries `level: "note"` and `confidence: 0.6`.
-- **`--max` gates.** The density headline falls, so a gate set against core
-  0.1.2 output passes more files.
+- **`--max` gates.** The density headline usually falls, so a gate set against
+  core 0.1.2 output passes more files. Text that meets the eleven new rules can
+  rise: of 48 fresh texts on 2026-12-23, 39 fell, 7 held and 2 rose.
 
 **Recall given up, on purpose.** Accountable-passive gold recall falls from
 39/41 to 19/41 by the agency rule (20/41 by any rule). The detector no longer
@@ -224,7 +229,7 @@ console.log("core 0.2.0 + rules-en 0.2.1 verified")
 `Your data was never sold.` still draws `absolute.universal` on `never`. That
 is the existing absolute rule, not the agency rule, so this check allows it.
 
-**Deprecation**, once 0.1.5 is installable. `strip` before 0.1.5 deletes hedges,
+**Deprecation**, possible since 0.1.5 went live. `strip` before 0.1.5 deletes hedges,
 and that includes the `strip` field of `analyze()`: on core 0.1.2,
 `analyze("He allegedly stole it.").strip` is `"He stole it."`.
 
@@ -239,9 +244,12 @@ The exact-pinned consumers above will print this warning on their next install.
 Branch `release/core-0.1.5` starts from the commit whose `packages/core` is what
 npm serves as 0.1.2. One line of the engine changes, so `strip` never deletes a
 hedge or an attribution; marks, densities and accepted rule packs are 0.1.2's.
-`cli@0.1.1` and every `^0.1.x` consumer receive it on their next install. Tag it
-`core-v0.1.5` on that branch, which carries this route's workflow and script, and
-release it before 0.2.0: `plan` refuses to move `latest` backwards.
+`cli@0.1.1` and every `^0.1.x` consumer receive it on their next install.
+
+It went live on 2026-12-22, the first release by the staged route: tag
+`core-v0.1.5` at dcf1ebe, staged by run 51161714221, checked after approval by
+run 51162664979, sha256
+`1cf3bd717deb144259c2fb065321334bbc82cdfb589b4df076e26bd5a1ded6d5`.
 
 `apps/explorer` and `apps/widget` are **not** npm packages (they're the site and
 the browser extension). The repo root `rhetorlint-spec` is `"private": true` and
@@ -308,7 +316,8 @@ last check.
 
 Release in dependency order, **core, then rules-en, then cli**, finishing a
 package's step f before starting the next; `plan` refuses to stage the CLI
-until its caret ranges are installable. For each package (core shown):
+until its caret ranges are installable, and rules-en until its peer is. For each
+package (core shown):
 
 **a. Yu confirms the tag policy, then creates one stage-only trust config.**
 

@@ -31,7 +31,7 @@ const HERE = fileURLToPath(new URL(".", import.meta.url));
 const REPO = resolve(HERE, "..", "..");
 const COMMITTED_RELEASE = join(HERE, "release");
 const SOURCE_REPOSITORY = "https://github.com/cambridgetcg/rhetorlint-spec";
-const SOURCE_REVISION = "54a73adeb9f4f36284e35f6e8b328ee6ff8866d2";
+const SOURCE_REVISION = "389f31944e9ce53ffeffa132e0ce164f7f7115f6";
 const PATHS = Object.freeze({
   cases: join(REPO, "conformance", "cases.json"),
   core: join(REPO, "packages", "core", "index.mjs"),
@@ -43,9 +43,9 @@ const PATHS = Object.freeze({
   notice: join(REPO, "NOTICE"),
 });
 const SOURCE_LOCK = Object.freeze({
-  cases: "sha256:9b332d71281454dc4d7f3a4590a087230f9d46acced8e291290d861c88a885ee",
-  core: "sha256:2e76d61e8c2ec1b6e08007694cabe7f6a3ba38087966360553eef607c5479fed",
-  rules: "sha256:c78295cc432fca3691fd08eda922eaa3d84fd745beaa45dcf702b4d06d3a2e45",
+  cases: "sha256:b88bcbcb833e53214369efb0cc6edf68bb55c485119d8b357cf9d4b68b67be56",
+  core: "sha256:cbcd4ad5f6bbf833d05ad09249b53d617bcf13b6d45822b79f8a5eb2581da471",
+  rules: "sha256:39f57e479647f05157ff982b667d1bba4df29119f2fdeb3ff7eac4aa67671066",
   fixture: "sha256:cc8cbca3750d4bf7917c2161c95db3abc2787ee0995463470f79143f924a9e5c",
   license: "sha256:a1613ba5d78294b212dfdb6691181c104c4620a848ebc17a5307d769418b0d29",
   notice: "sha256:5b8345db04a6820b9e96a31dccb4e940a0196232dff39fe9ab2ff0ef5d724c72",
@@ -111,9 +111,9 @@ export const PUBLICATION = freezeDeep({
       "17 inputs that could be real quotations were searched on the web; five of them (cases 0, 12, 68, 69 and 70) were also searched as exact phrases",
     ],
     text_changed_since: {
-      date: "2026-12-22",
+      date: "2026-12-23",
       reviewer: "Claude Code (AI agent)",
-      change: "the rule pack's notes and suggestions were reworded; the 14 note and suggestion strings new to the rows were read and hold no quotation, personal data or claim about a named party; no input changed",
+      change: "the rule pack's notes and suggestions were reworded; the 18 note and suggestion strings new to the rows were read and hold no quotation, personal data or claim about a named party; no input changed",
       release: "not decided by the maintainer: the decision, confirmation and upload recorded here belong to the snapshot of 2026-10-22",
       renumbered: "the engine recorded here as core 0.1.4 was never published under that number; it is released as core 0.2.0",
     },

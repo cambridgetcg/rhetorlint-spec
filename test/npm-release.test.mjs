@@ -366,6 +366,22 @@ test('cli is staged only once npm can install its @rhetorlint dependencies', asy
   assert.equal((await release.plan(ready, { receipt: receiptPath, npmTag: 'latest' })).planned_action, 'stage')
 })
 
+test('rules-en is staged only once npm can install the core its peer range asks for', async t => {
+  const { repo, receipt, receiptPath } = prepared(t, {
+    key: 'rules-en',
+    version: '0.2.1',
+    manifest: { peerDependencies: { '@rhetorlint/core': '>=0.2.0' }, peerDependenciesMeta: { '@rhetorlint/core': { optional: true } } },
+  })
+  const rules = packageDoc(receipt, { present: false, distTag: '0.1.2' })
+  const plan = list => {
+    const core = { versions: Object.fromEntries(list.map(v => [v, {}])) }
+    const ctx = makeCtx(repo, { env: actionsEnv(repo), fetch: fakeRegistry({ '@rhetorlint/rules-en': rules, '@rhetorlint/core': core }).fetch })
+    return release.plan(ctx, { receipt: receiptPath, npmTag: 'latest' })
+  }
+  await assert.rejects(plan(['0.1.2', '0.1.5']), /needs @rhetorlint\/core >=0\.2\.0.*release @rhetorlint\/core first/)
+  assert.equal((await plan(['0.1.5', '0.2.0'])).planned_action, 'stage')
+})
+
 test('caret ranges read as npm reads them for stable versions', () => {
   const cases = [
     ['0.1.4', '^0.1.4', true], ['0.1.10', '^0.1.4', true], ['0.1.3', '^0.1.4', false], ['0.2.0', '^0.1.4', false],
@@ -374,6 +390,12 @@ test('caret ranges read as npm reads them for stable versions', () => {
   ]
   for (const [version, range, expected] of cases) assert.equal(release.satisfiesCaret(version, range), expected, `${version} ${range}`)
   assert.throws(() => release.satisfiesCaret('0.1.4', '>=0.1.4'), /unsupported dependency range/)
+})
+
+test('a peer floor admits its own version and every later stable one', () => {
+  const cases = [['0.2.0', true], ['0.2.1', true], ['0.3.0', true], ['1.0.0', true], ['0.1.5', false], ['0.2.0-rc.1', false]]
+  for (const [version, expected] of cases) assert.equal(release.satisfiesFloor(version, '>=0.2.0'), expected, version)
+  for (const range of ['^0.2.0', '>=0.2', '*', '>=0.2.0 <1']) assert.throws(() => release.satisfiesFloor('0.2.0', range), /unsupported peer range/, range)
 })
 
 // ---- check-trust ---------------------------------------------------------

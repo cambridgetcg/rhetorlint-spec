@@ -46,7 +46,7 @@
           "actual": "were made",
           "start": 68,
           "end": 77,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -201,7 +201,7 @@
           "actual": "were made",
           "start": 9,
           "end": 18,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -215,7 +215,7 @@
           "actual": "were raised",
           "start": 32,
           "end": 43,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -522,7 +522,7 @@
           "actual": "ripped into",
           "start": 12,
           "end": 23,
-          "note": "combat framing — wording that stages a disagreement as an attack scene; the violence lives in the verb, not in any reported act",
+          "note": "often combat framing — can stage a disagreement as an attack; if the text reports real violence, the words are plain",
           "confidence": 0.55,
           "level": "info",
           "expected": [
@@ -536,7 +536,7 @@
           "actual": "sparked outrage",
           "start": 39,
           "end": 54,
-          "note": "combat framing — wording that stages a disagreement as an attack scene; the violence lives in the verb, not in any reported act",
+          "note": "often combat framing — can stage a disagreement as an attack; if the text reports real violence, the words are plain",
           "confidence": 0.55,
           "level": "info",
           "expected": [
@@ -584,7 +584,7 @@
           "actual": "officer-involved shooting",
           "start": 3,
           "end": 28,
-          "note": "an exonerative formula — the deed is in the sentence but the doer is not ('an officer-involved shooting' names no one who shot)",
+          "note": "often an exonerative formula — these words do not say who did what; check whether the text does",
           "confidence": 0.7,
           "level": "note",
           "expected": [
@@ -598,7 +598,7 @@
           "actual": "altercation ensued",
           "start": 50,
           "end": 68,
-          "note": "an exonerative formula — the deed is in the sentence but the doer is not ('an officer-involved shooting' names no one who shot)",
+          "note": "often an exonerative formula — these words do not say who did what; check whether the text does",
           "confidence": 0.7,
           "level": "note",
           "expected": [
@@ -670,7 +670,7 @@
           "actual": "Tellingly",
           "start": 0,
           "end": 9,
-          "note": "an editorializing stance marker — instructs the reader how to judge the fact before the fact arrives",
+          "note": "often an editorializing stance marker — can tell the reader how to judge the fact",
           "confidence": 0.6,
           "level": "info",
           "expected": [
@@ -708,7 +708,7 @@
           "actual": "was shelved",
           "start": 33,
           "end": 44,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1084,7 +1084,7 @@
           "actual": "were made",
           "start": 19,
           "end": 28,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1108,7 +1108,7 @@
           "actual": "was quietly accessed",
           "start": 14,
           "end": 34,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1132,7 +1132,7 @@
           "actual": "was shared",
           "start": 10,
           "end": 20,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1170,7 +1170,7 @@
           "actual": "been compromised",
           "start": 13,
           "end": 29,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1194,7 +1194,7 @@
           "actual": "were withheld",
           "start": 8,
           "end": 21,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1218,7 +1218,7 @@
           "actual": "was decided",
           "start": 3,
           "end": 14,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1242,7 +1242,7 @@
           "actual": "were laid off",
           "start": 20,
           "end": 33,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1266,7 +1266,7 @@
           "actual": "been put",
           "start": 27,
           "end": 35,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1413,7 +1413,7 @@
           "actual": "were made",
           "start": 9,
           "end": 18,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1437,7 +1437,7 @@
           "actual": "been made",
           "start": 30,
           "end": 39,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1526,7 +1526,7 @@
           "actual": "been affected",
           "start": 38,
           "end": 51,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1604,7 +1604,7 @@
           "actual": "were stolen",
           "start": 23,
           "end": 34,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1628,7 +1628,7 @@
           "actual": "were stolen",
           "start": 22,
           "end": 33,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1652,7 +1652,7 @@
           "actual": "was accessed",
           "start": 5,
           "end": 17,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [
@@ -1676,7 +1676,7 @@
           "actual": "was exposed",
           "start": 14,
           "end": 25,
-          "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+          "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
           "confidence": 0.6,
           "level": "note",
           "expected": [

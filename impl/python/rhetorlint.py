@@ -486,7 +486,8 @@ def strip(text, marks):
 
 def _join_removal_seam(left, right):
     """Tidy only horizontal whitespace and duplicate commas at a removal seam."""
-    left_match = re.search(r"[\t ]+$", left)
+    # \Z, not $: $ also matches before a final line break, and would delete it.
+    left_match = re.search(r"[\t ]+\Z", left)
     right_match = re.match(r"[\t ]+", right)
     left_whitespace = left_match.group(0) if left_match else ""
     right_whitespace = right_match.group(0) if right_match else ""

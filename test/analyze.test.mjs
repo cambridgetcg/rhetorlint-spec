@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
 import { analyze, strip } from "../packages/core/index.mjs";
 import { toSarif } from "../packages/core/sarif.mjs";
 import { validate } from "./helpers/schema-validator.mjs";
@@ -329,6 +330,13 @@ test("strip is identity without an actionable mark and cleans only removal seams
     "A\nclear",
     "removing a marker at true line-start must not manufacture indentation"
   );
+  for (const [before, after] of [
+    ["  extremely long text", "  long text"],
+    ["It hurt, extremely\nNext line.", "It hurt,\nNext line."],
+    ["It was\textremely\tlong.", "It was long."],
+    ["Thanks for waiting.  \nExtremely sorry.", "Thanks for waiting.  \nsorry."],
+    ["  extremely  ", ""]
+  ]) assert.equal(analyze(before, { rules: RULES }).strip, after);
 });
 
 test("an honest, active sentence produces zero tells", () => {
@@ -552,6 +560,38 @@ test("analyze() rejects inputs that could produce a malformed result", () => {
     () => analyze("text", { rules: RULES, locale: "not a locale" }),
     /options\.locale must be a valid locale/
   );
+  for (const none of [undefined, null, ""]) {
+    assert.equal(analyze("text", { rules: RULES, locale: none }).source.locale, "en", "no locale given is the pack's");
+  }
+});
+
+test("analyze() takes a pack and options from another realm, as Jest and Vitest hand them over", () => {
+  const options = runInNewContext("({ rules: JSON.parse(pack) })", { pack: JSON.stringify(RULES) });
+  assert.notEqual(Object.getPrototypeOf(options.rules), Object.prototype);
+  assert.equal(analyze(SPECIMEN, options).density.tells, 4);
+  class Pack { constructor() { Object.assign(this, RULES); } }
+  assert.throws(() => analyze("text", { rules: new Pack() }), /rule pack/, "a class instance is still not a pack");
+});
+
+test("analyze() reads the pack inside `import * as rules`, however it was wrapped", async () => {
+  const wrapped = [
+    await import("../packages/rules-en/rules.json", { with: { type: "json" } }),
+    { default: RULES, ...RULES },
+    Object.defineProperties({}, { default: { get: () => RULES, enumerable: true }, __esModule: { value: true } })
+  ];
+  for (const rules of wrapped) assert.equal(analyze(SPECIMEN, { rules }).density.tells, 4);
+  assert.throws(() => analyze("text", { rules: { default: "x" } }), /rule pack/);
+});
+
+test("a field named __proto__ is refused like any other the format does not list", () => {
+  const withProto = (value) => Object.defineProperty({ ...RULES }, "__proto__", { value, enumerable: true });
+  for (const value of [null, Object.assign(Object.create(null), { author: "x" }), { author: "x" }]) {
+    assert.throws(() => analyze("text", { rules: withProto(value) }), /property '__proto__' is not supported/);
+  }
+});
+
+test("a negator in quotation marks still guards an absolute", () => {
+  assert.deepEqual(analyze("It is 'not' always true. It is \u2019not\u2019 always true.", { rules: RULES }).marks, []);
 });
 
 test("overlapping lexical terms match longest-first without changing authored order", () => {
@@ -663,12 +703,13 @@ test("SARIF conversion is well-formed", () => {
   for (const rule of run.tool.driver.rules) {
     const mark = r.marks.find((m) => m.ruleId === rule.id);
     assert.equal(rule.help.text, mark.expected.join(" "));
+    assert.equal(rule.fullDescription.text, mark.note);
   }
   assert.deepEqual(run.properties.density, r.density);
 });
 
 test("line and column agree with a plain count on every mark", () => {
-  const text = "Mistakes were made.\r\n\n  Everyone knows. \u{1F600} We are extremely sorry.\nNo data was lost; mistakes were made.\n";
+  const text = "Mistakes were made.\r\n\n  Everyone knows. \u{1F600} We are extremely sorry.\nEveryone knows.\rNo data\u2028was lost; mistakes were made.\n";
   const { marks } = analyze(text, { rules: RULES });
   assert.ok(marks.length >= 4);
   for (const { position } of marks) for (const point of [position.start, position.end]) {
@@ -684,13 +725,20 @@ test("a long text does not stall the engine", () => {
   // whose one splice per mark still costs more on longer texts.
   for (const [what, text, tells] of [
     ["many marks on many lines", "Everyone knows this works.\n".repeat(20000), 20000],
-    ["a run of spaces before a removed word", `Total${" ".repeat(200000)}was extremely high.`, 1]
+    ["a run of spaces before a removed word", `Total${" ".repeat(200000)}was extremely high.`, 1],
+    ["a run of apostrophes before an absolute", `a${"'".repeat(200000)}a always`, 1]
   ]) {
     const started = performance.now();
     assert.equal(analyze(text, { rules: RULES }).density.tells, tells);
     const seconds = (performance.now() - started) / 1000;
     assert.ok(seconds < 5, `${what}: ${seconds.toFixed(1)} s`);
   }
+});
+
+test("a rule with no note and no advice still gets every text code scanning asks for", () => {
+  const rules = { id: "house", version: "1.0.0", rules: [{ ruleId: "house.the", family: "call", type: "lexical", terms: ["the"] }] };
+  const [rule] = toSarif(analyze("the end", { rules })).runs[0].tool.driver.rules;
+  for (const field of ["shortDescription", "fullDescription", "help"]) assert.equal(rule[field].text, "house.the");
 });
 
 test("toSarif names the file it is given, and refuses an empty name", () => {

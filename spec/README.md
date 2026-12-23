@@ -30,7 +30,7 @@ Every implementation, in any language, emits this one JSON shape. Analyzing the 
     "actual":   "were made",                         // the visible phrase
     "position": { "start": { "line": 1, "column": 69, "offset": 68 },
                   "end":   { "line": 1, "column": 78, "offset": 77 } },
-    "note":     "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+    "note":     "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
     "expected": ["(name who did it: 'I/we + verb')"],
     "confidence": 0.6,                                // heuristic, NOT a lie probability
     "level":    "note"
@@ -63,7 +63,7 @@ does not change the `rhetorlint: "0.1"` analyzer result.
 
 ### Interop
 
-The result is designed to convert cleanly to [SARIF 2.1.0](https://sarifweb.azurewebsites.net/) (see `@rhetorlint/core/sarif`). It is deliberately *not* [ClaimReview](https://schema.org/ClaimReview): RhetorLint analyzes rhetoric in text, it does not rate the truth of a claim. The two are complementary, not the same layer.
+The result is designed to convert cleanly to [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) (see `@rhetorlint/core/sarif`). It is deliberately *not* [ClaimReview](https://schema.org/ClaimReview): RhetorLint analyzes rhetoric in text, it does not rate the truth of a claim. The two are complementary, not the same layer.
 
 ## Versioning
 
