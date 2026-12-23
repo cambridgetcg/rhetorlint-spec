@@ -31,7 +31,7 @@ const HERE = fileURLToPath(new URL(".", import.meta.url));
 const REPO = resolve(HERE, "..", "..");
 const COMMITTED_RELEASE = join(HERE, "release");
 const SOURCE_REPOSITORY = "https://github.com/cambridgetcg/rhetorlint-spec";
-const SOURCE_REVISION = "981b105a5459ee7151fc36197faa3fefb47c3814";
+const SOURCE_REVISION = "389f31944e9ce53ffeffa132e0ce164f7f7115f6";
 const PATHS = Object.freeze({
   cases: join(REPO, "conformance", "cases.json"),
   core: join(REPO, "packages", "core", "index.mjs"),
@@ -43,9 +43,9 @@ const PATHS = Object.freeze({
   notice: join(REPO, "NOTICE"),
 });
 const SOURCE_LOCK = Object.freeze({
-  cases: "sha256:512877d1479a3f27b5e4f8849b039f025ae482604a9d9fd6f6cd73455dd12373",
-  core: "sha256:ddbd7c4e1af6252eb8c72faf1d67feb34e81e19ce99ee80ad772429bec4c7fd1",
-  rules: "sha256:99f5b03af3b33069693c644565301ea478dac0454ace838acac62d429250ce98",
+  cases: "sha256:b88bcbcb833e53214369efb0cc6edf68bb55c485119d8b357cf9d4b68b67be56",
+  core: "sha256:cbcd4ad5f6bbf833d05ad09249b53d617bcf13b6d45822b79f8a5eb2581da471",
+  rules: "sha256:39f57e479647f05157ff982b667d1bba4df29119f2fdeb3ff7eac4aa67671066",
   fixture: "sha256:cc8cbca3750d4bf7917c2161c95db3abc2787ee0995463470f79143f924a9e5c",
   license: "sha256:a1613ba5d78294b212dfdb6691181c104c4620a848ebc17a5307d769418b0d29",
   notice: "sha256:5b8345db04a6820b9e96a31dccb4e940a0196232dff39fe9ab2ff0ef5d724c72",

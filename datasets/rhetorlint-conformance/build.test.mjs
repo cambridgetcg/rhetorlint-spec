@@ -79,7 +79,7 @@ test("the snapshot is all 76 conformance cases and no invented training split", 
       marks: CORPUS.cases[index].marks,
     });
     assert.equal(row.provenance.source_repository, "https://github.com/cambridgetcg/rhetorlint-spec");
-    assert.equal(row.provenance.source_revision, "981b105a5459ee7151fc36197faa3fefb47c3814");
+    assert.equal(row.provenance.source_revision, "389f31944e9ce53ffeffa132e0ce164f7f7115f6");
     assert.equal(row.provenance.source_case_index, index);
     assert.equal(row.provenance.independent_human_labels, false);
     assert.equal(row.provenance.input_ascii, true);

@@ -20,7 +20,7 @@ configs:
 # RhetorLint Conformance Evaluation
 
 76 exact cases derived from RhetorLint's committed conformance
-fixture. The JSONL shard digest is `sha256:ada7750b36745f419c3e4038dd1ef98cd5acafb161d82274038a666fdfbecb89`.
+fixture. The JSONL shard digest is `sha256:cc36c2f652aa96e6d9d98d770f0b3fe84a81f467270453c649b6f9131fe1797d`.
 
 ## What the rows support
 
@@ -62,7 +62,7 @@ legal opinion; `metadata/source-manifest.json` records its scope, method,
 notes and limits. Notes and suggestions reworded on 2026-12-23 were read separately;
 the maintainer has not decided a release of the snapshot that carries them.
 
-The locked source is revision `981b105a5459ee7151fc36197faa3fefb47c3814` of
+The locked source is revision `389f31944e9ce53ffeffa132e0ce164f7f7115f6` of
 `github.com/cambridgetcg/rhetorlint-spec`, which was public when this snapshot
 was built. Its rule pack and engine are published on npm as
 `@rhetorlint/rules-en@0.2.1` and `@rhetorlint/core@0.2.0`, whose `rules.json` and `index.mjs` match the SHA-256
