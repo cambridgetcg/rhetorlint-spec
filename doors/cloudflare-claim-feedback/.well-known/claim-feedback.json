@@ -46,10 +46,10 @@
       "examples/claim-feedback/claim-feedback.mjs": "fcc44e5e3851c436e6cc447aaa38c90cbbc232eb10905e65a1822a73e3baf08a",
       "examples/claim-feedback/claim-feedback-projection.mjs": "cdcf6d07e4ab2dc5d368d769e506d2080996de959c03fe74d4422aa7e499a005",
       "examples/claim-feedback/fixtures/corrected-claim.json": "cc8cbca3750d4bf7917c2161c95db3abc2787ee0995463470f79143f924a9e5c",
-      "packages/core/index.mjs": "2e76d61e8c2ec1b6e08007694cabe7f6a3ba38087966360553eef607c5479fed",
+      "packages/core/index.mjs": "ddbd7c4e1af6252eb8c72faf1d67feb34e81e19ce99ee80ad772429bec4c7fd1",
       "packages/core/package.json": "daa968d4bd508534859c8045bd7b618034c4f37c021f34c6ef7d9730750f26d8",
       "packages/core/signals.mjs": "727a6f310dd6424beb72a4b2ffd7f1cbb712ea9aba6b8573078242f20af295d7",
-      "packages/rules-en/rules.json": "c78295cc432fca3691fd08eda922eaa3d84fd745beaa45dcf702b4d06d3a2e45",
+      "packages/rules-en/rules.json": "99f5b03af3b33069693c644565301ea478dac0454ace838acac62d429250ce98",
       "scripts/build-cloudflare-claim-feedback.mjs": "a4c113fd6aac4b315adb94b3b654b3cb7fc6010ea629be0c00c69b6f25376496",
       "scripts/deploy-cloudflare-claim-feedback.zsh": "85e98ee2a98e25203035fb7c3d2cf322c6b529b5ccd6559abdec89a47dc7dfcd"
     }

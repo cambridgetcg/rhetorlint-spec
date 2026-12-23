@@ -1052,6 +1052,8 @@
 {"id":"probe:nbsp-lure","source":"scripts/xengine-diff.mjs","text":"Join today: 100%\u00a0free, no strings attached."}
 {"id":"probe:nbsp-whataboutism","source":"scripts/xengine-diff.mjs","text":"What\u00a0about their record?"}
 {"id":"probe:nbsp-intensifier-seam","source":"scripts/xengine-diff.mjs","text":"We are extremely\u00a0sorry."}
+{"id":"probe:hard-break-seam","source":"scripts/xengine-diff.mjs","text":"Thanks for waiting.  \nExtremely sorry about that."}
+{"id":"probe:tab-break-seam","source":"scripts/xengine-diff.mjs","text":"Thanks for waiting.\t\nExtremely sorry about that."}
 {"id":"probe:nbsp-lexical-phrase","source":"scripts/xengine-diff.mjs","text":"No\u00a0one was told."}
 {"id":"probe:nbsp-sourcing","source":"scripts/xengine-diff.mjs","text":"People familiar with the\u00a0matter said so."}
 {"id":"probe:nbsp-shouting","source":"scripts/xengine-diff.mjs","text":"THIS\u00a0IS\u00a0OUTRAGEOUS"}

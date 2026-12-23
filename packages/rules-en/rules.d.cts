@@ -1,7 +1,9 @@
 // Copied from @rhetorlint/core's index.d.ts, so that this package needs no
-// other to compile. test/package-types.test.mjs holds the two together.
-type RhetorLintLevel = "info" | "note" | "warning";
-type RhetorLintFamily =
+// other to compile. test/package-types.test.mjs holds the two together. They are
+// exported so that a project built on the pack can write its own declarations.
+declare namespace rules {
+export type RhetorLintLevel = "info" | "note" | "warning";
+export type RhetorLintFamily =
   | "manipulative-wording"
   | "simplification"
   | "distraction"
@@ -10,7 +12,7 @@ type RhetorLintFamily =
   | "call"
   | "agency-hiding";
 
-interface RhetorLintRuleBase {
+export interface RhetorLintRuleBase {
   ruleId: string;
   family: RhetorLintFamily;
   technique?: string;
@@ -20,12 +22,12 @@ interface RhetorLintRuleBase {
   level?: RhetorLintLevel;
 }
 
-interface RhetorLintLexicalRule extends RhetorLintRuleBase {
+export interface RhetorLintLexicalRule extends RhetorLintRuleBase {
   type: "lexical";
   terms: string[];
 }
 
-interface RhetorLintPatternRule extends RhetorLintRuleBase {
+export interface RhetorLintPatternRule extends RhetorLintRuleBase {
   type: "pattern";
   pattern: string;
   /** Patterns match case-insensitively unless this is true (e.g. ALL-CAPS shouting). */
@@ -34,23 +36,24 @@ interface RhetorLintPatternRule extends RhetorLintRuleBase {
   minEngine?: string;
 }
 
-interface RhetorLintAgentlessPassiveRule extends RhetorLintRuleBase {
+export interface RhetorLintAgentlessPassiveRule extends RhetorLintRuleBase {
   type: "structural";
   detector: "agentless-passive";
 }
 
-type RhetorLintRule =
+export type RhetorLintRule =
   | RhetorLintLexicalRule
   | RhetorLintPatternRule
   | RhetorLintAgentlessPassiveRule;
 
-interface RhetorLintRulePack {
+export interface RhetorLintRulePack {
   id: string;
   version: string;
   locale?: string;
   note?: string;
   rules: RhetorLintRule[];
 }
+}
 
-declare const rules: RhetorLintRulePack;
+declare const rules: rules.RhetorLintRulePack;
 export = rules;

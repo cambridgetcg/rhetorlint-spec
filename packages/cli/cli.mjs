@@ -9,11 +9,12 @@
  *   rhetorlint statement.txt
  *   rhetorlint --json < speech.md
  *   rhetorlint --sarif press-release.txt > rhetorlint.sarif
- *   rhetorlint --max 8 comms/*.md        # exit 1 if any file exceeds 8 tells/100 words
+ *   rhetorlint --max 3 comms/*.md        # exit 1 if any file exceeds 3 tells/100 words
  */
 import { readFileSync, realpathSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, dirname, isAbsolute, join, relative, sep } from "node:path";
+import { isatty } from "node:tty";
 import { pathToFileURL } from "node:url";
 
 // Read, never restate: a literal here becomes a lie on the next bump.
@@ -52,7 +53,8 @@ Options:
   -v, --version     print version
   -h, --help        print this help
 
-Exit codes: 0 done, 1 over --max, 2 a bad option, rule pack or unreadable input.
+Exit codes: 0 done, 1 over --max, 2 a bad option or rule pack, input that could
+not be read, or a report that could not be written.
 
 It marks patterns in the words. It does not read the person, detect lies, or
 judge whether a claim is factually true. Honest writers use these words too.`;
@@ -106,22 +108,23 @@ function report(name, result, c) {
   return lines.join("\n");
 }
 
+/** Text in another encoding would decode to other words, so refuse it. Drops a byte order mark. */
+const decodeUtf8 = (bytes) => new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+
 /** Read a named file, or stdin when `file` is null; or say why its text cannot be read. */
 function readInput(file) {
   const name = file ?? "(stdin)";
   let bytes;
   try { bytes = readFileSync(file ?? 0); }
   catch (e) {
-    // No stdin at all is no input, which main() reports.
-    if (file === null) return { name, uri: "source", text: "" };
+    // An empty Windows pipe or a bare terminal is no input, which main() reports.
+    if (file === null && (e.code === "EOF" || isatty(0))) return { name, uri: "source", text: "" };
     return { name, problem: e.message };
   }
   try {
-    // Text in another encoding would decode to other words and report too few
-    // tells, so refuse it. UTF-16 can pass for UTF-8, but not without a NUL.
+    // UTF-16 can pass for UTF-8, but not without a NUL.
     if (bytes.includes(0)) throw new TypeError("it contains NUL bytes");
-    // This drops a byte order mark, which SARIF offsets must not count.
-    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    const text = decodeUtf8(bytes);
     return { name, uri: file === null ? "source" : fileUri(file), text };
   } catch (e) {
     return { name, problem: e instanceof TypeError ? "not UTF-8 text" : e.message };
@@ -161,7 +164,7 @@ async function main() {
 
   let rules;
   try {
-    rules = o.rules ? JSON.parse(readFileSync(o.rules)) : loadDefaultRules();
+    rules = o.rules ? JSON.parse(decodeUtf8(readFileSync(o.rules))) : loadDefaultRules();
   } catch (e) {
     process.stderr.write(`could not load rules: ${e.message}\n`);
     return 2;
@@ -214,9 +217,13 @@ async function main() {
 }
 
 // `rhetorlint … | head` closes the pipe early. That is the reader's choice, not
-// a failure, and it must not look like a failed gate.
+// a failure, and it must not look like a failed gate. Nor must a full disk.
 for (const stream of [process.stdout, process.stderr]) {
-  stream.on("error", (e) => { if (e.code !== "EPIPE") throw e; });
+  stream.on("error", (e) => {
+    if (e.code === "EPIPE") return;
+    if (stream === process.stdout) process.stderr.write(`could not write the report: ${e.message}\n`);
+    process.exit(2);
+  });
 }
 
 main().then((code) => {

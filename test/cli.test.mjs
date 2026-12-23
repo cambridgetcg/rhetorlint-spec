@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -148,7 +148,7 @@ function inDirectory(files, body) {
 test("a limit --max cannot read is a usage error, not an open gate", () => {
   inDirectory({ "spin.md": SPECIMEN }, (cli) => {
     for (const args of [["--max", "eight", "spin.md"], ["--max", "8%", "spin.md"], ["--max", "8,5", "spin.md"],
-      ["--max", "", "spin.md"], ["--max", "-1", "spin.md"], ["--max", "--quiet", "spin.md"], ["spin.md", "--max"]]) {
+      ["--max", "", "spin.md"], ["--max", "-1", "spin.md"], ["--max", "Infinity", "spin.md"], ["--max", "--quiet", "spin.md"], ["spin.md", "--max"]]) {
       const r = cli(args);
       assert.equal(r.status, 2, args.join(" "));
       assert.match(r.stderr, /--max needs a number of 0 or more/);
@@ -196,7 +196,7 @@ test("a failed gate says so on stderr and leaves --json parseable", () => {
 });
 
 test("--sarif names each file, in one run code scanning accepts", () => {
-  inDirectory({ "comms/a.md": SPECIMEN, "comms/my file #1.md": "Mistakes were made.", "clean.md": CLEAN }, (cli, dir) => {
+  inDirectory({ "comms/a.md": SPECIMEN, "comms/my file #1.md": "Results are guaranteed.", "clean.md": CLEAN }, (cli, dir) => {
     const r = cli(["--sarif", "comms/a.md", join(realpathSync(dir), "comms/my file #1.md"), "clean.md"]);
     assert.equal(r.status, 0, r.stderr);
     const { runs } = JSON.parse(r.stdout);
@@ -227,6 +227,35 @@ test("a rule pack the engine refuses is one line and exit 2; a rule needs no not
     assert.equal(house.status, 0);
     assert.doesNotMatch(house.stdout, /undefined/);
     assert.equal(cli(["in.md", "--rules"]).status, 2);
+  });
+});
+
+test("a rule pack that is not UTF-8 is refused, not read with its accents lost", () => {
+  const pack = JSON.stringify({ id: "house", version: "1.0.0",
+    rules: [{ ruleId: "house.cafe", family: "manipulative-wording", type: "pattern", pattern: "caf\u00e9 culture" }] });
+  inDirectory({ "in.md": "We love caf\u00e9 culture.", "old.json": Buffer.from(pack, "latin1"), "bom.json": "\ufeff" + pack }, (cli) => {
+    const old = cli(["--rules", "old.json", "--max", "0", "--quiet", "in.md"]);
+    assert.equal(old.status, 2);
+    assert.match(old.stderr, /could not load rules/);
+    assert.equal(cli(["--rules", "bom.json", "--max", "0", "--quiet", "in.md"]).status, 1);
+  });
+});
+
+test("a report that cannot be written, or a stdin that cannot be read, says so and exits 2", () => {
+  inDirectory({ "clean.md": CLEAN }, (cli, dir) => {
+    const readOnly = openSync(join(dir, "clean.md"), "r");
+    const folder = openSync(dir, "r");
+    try {
+      const unwritten = spawnSync("node", [CLI, "--sarif", "clean.md"], { cwd: dir, encoding: "utf8", stdio: ["ignore", readOnly, "pipe"] });
+      assert.equal(unwritten.status, 2, "1 would mean the gate failed");
+      assert.match(unwritten.stderr, /^could not write the report: .*\n$/);
+      const unread = spawnSync("node", [CLI], { encoding: "utf8", stdio: [folder, "pipe", "pipe"] });
+      assert.equal(unread.status, 2);
+      assert.match(unread.stderr, /could not read \(stdin\)/);
+    } finally {
+      closeSync(readOnly);
+      closeSync(folder);
+    }
   });
 });
 

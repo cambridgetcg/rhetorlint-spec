@@ -36,7 +36,7 @@ r.strip;        // "Mistakes [who?] were made."
 | key | meaning |
 |-----|---------|
 | `rules` | *(required)* the rule pack, e.g. `@rhetorlint/rules-en` |
-| `locale` | overrides the reported locale |
+| `locale` | overrides the reported locale; a hyphenated tag such as `en-GB` (`en_US` throws) |
 | `rewrite` | *(optional)* synchronous `fn(text, marks) → string`. Plug in a model to produce a plain-truth paraphrase. Omitted → `result.rewrite` is `null`. Async adapters are rejected so the result remains JSON-safe. **The core never invents a paraphrase.** |
 
 Since 0.2.0, core validates rule packs as closed, bounded inputs before
@@ -44,14 +44,16 @@ matching, so a pack that 0.1.x read may now throw. It rejects unknown fields and
 future `minEngine` requirements, and patterns that are known or observed to
 match zero characters. These checks constrain shape and size; they do not
 certify the runtime complexity of an arbitrary regular expression.
+[Upgrading from 0.1](https://github.com/cambridgetcg/rhetorlint-spec/blob/main/docs/upgrading-from-0.1.md)
+lists everything that changed.
 
 Since 0.2.0 one rule is read in its clause before it is marked:
 `absolute.universal` leaves a negated absolute ("not guaranteed", "isn't
 always", "Not everyone") and a clause-initial imperative "Never" before a
 verb ("Never share your password.") unmarked. A comma ends a negator's reach
 once a word stands between them ("No risk, guaranteed." stays marked), and a
-"Never" that opens a fragment or an inversion ("Never an issue.", "Never again
-will...") stays marked. The guard is keyed by ruleId, so the rule pack is
+"Never" before one of a short list of words that open a fragment or an
+inversion ("Never an issue.", "Never again will...") stays marked. The guard is keyed by ruleId, so the rule pack is
 unchanged; the
 [rules-en README](https://www.npmjs.com/package/@rhetorlint/rules-en#the-engine-side-guard-on-absoluteuniversal)
 states exactly what it reads and what it misses.
@@ -88,7 +90,7 @@ engines reach the same decision for the same mark on any input.
 
 ### `toSarif(result, { uri }) → sarifLog` (`@rhetorlint/core/sarif`)
 
-Converts a result to [SARIF 2.1.0](https://sarifweb.azurewebsites.net/) so marks flow into editors, CI, and code-scanning. Pass `uri`, the analyzed file, so they can open it; without it every result points at the placeholder `source`. The density metric has no native SARIF slot and rides in `run.properties` — RhetorLint-JSON stays canonical; SARIF is a standard, lossy export.
+Converts a result to [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) so marks flow into editors, CI, and code-scanning. Pass `uri`, the analyzed file, so they can open it; without it every result points at the placeholder `source`. The density metric has no native SARIF slot and rides in `run.properties` — RhetorLint-JSON stays canonical; SARIF is a standard, lossy export.
 
 ### `toSignal(result, options) → signal` (`@rhetorlint/core/signals`)
 
@@ -154,7 +156,7 @@ consent, factual truth, intent, or safety. The callback result is not persisted
 or cryptographically bound to the covenant. Do not copy it into `metadata` and
 claim that the approval or RhetorLint review was signed.
 
-AgentTool's source repository, `github.com/cambridgetcg/agenttool`, keeps a runnable,
+AgentTool's public repository, `github.com/cambridgetcg/agenttool-packages`, keeps a runnable,
 zero-socket covenant-mirror example
 (`packages/sdk-ts/examples/rhetorlint-covenant-mirror.ts`) whose default run refuses before any submission; its explicit demo-approval
 path signs and submits once to an in-memory transport.

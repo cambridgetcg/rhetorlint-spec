@@ -53,6 +53,9 @@ const PROBES = [
   ["nbsp-lure", "Join today: 100%\u00a0free, no strings attached."],
   ["nbsp-whataboutism", "What\u00a0about their record?"],
   ["nbsp-intensifier-seam", "We are extremely\u00a0sorry."],
+  // A Markdown hard break: the removed word opens a line after trailing spaces.
+  ["hard-break-seam", "Thanks for waiting.  \nExtremely sorry about that."],
+  ["tab-break-seam", "Thanks for waiting.\t\nExtremely sorry about that."],
   ["nbsp-lexical-phrase", "No\u00a0one was told."],
   ["nbsp-sourcing", "People familiar with the\u00a0matter said so."],
   ["nbsp-shouting", "THIS\u00a0IS\u00a0OUTRAGEOUS"],

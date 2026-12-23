@@ -124,7 +124,7 @@
       "detector": "agentless-passive",
       "level": "note",
       "confidence": 0.6,
-      "note": "a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause",
+      "note": "a past-tense passive of an act someone may have to answer for — the next few words do not say by whom; check whether the text does",
       "expected": ["(name who did it: 'I/we + verb')"]
     },
     {
@@ -145,7 +145,7 @@
       "type": "lexical",
       "level": "info",
       "confidence": 0.6,
-      "note": "an editorializing stance marker — instructs the reader how to judge the fact before the fact arrives",
+      "note": "an editorializing stance marker — tells the reader how to judge the fact",
       "terms": ["it should be noted", "it is worth noting", "it's worth noting", "it\u2019s worth noting", "it is important to note", "it's important to note", "it\u2019s important to note", "needless to say", "tellingly", "unsurprisingly", "in a stunning move", "in a bizarre twist", "in a shocking turn", "make no mistake"],
       "expected": ["(delete the stance word; state the fact and let the reader weigh it)"]
     },
@@ -211,7 +211,7 @@
       "type": "pattern",
       "level": "info",
       "confidence": 0.55,
-      "note": "combat framing — wording that stages a disagreement as an attack scene; the violence lives in the verb, not in any reported act",
+      "note": "often combat framing — can stage a disagreement as an attack; if the text reports real violence, the words are plain",
       "pattern": "\\b(?:rip|rips|ripped|ripping)\\s+into\\b|\\b(?:lash|lashes|lashed|lashing)\\s+out\\s+at\\b|\\b(?:hit|hits|hitting)\\s+(?:out|back)\\s+at\\b|\\b(?:fire|fires|fired|firing)\\s+back\\s+at\\b|\\b(?:clap|claps|clapped|clapping)\\s+back\\s+at\\b|\\b(?:spark|sparks|sparked|sparking)\\s+(?:outrage|fury|backlash)\\b",
       "expected": ["(report the speech act: said, criticized, responded — and quote what was actually said)"]
     },
@@ -222,7 +222,7 @@
       "type": "pattern",
       "level": "note",
       "confidence": 0.7,
-      "note": "an exonerative formula — the deed is in the sentence but the doer is not ('an officer-involved shooting' names no one who shot)",
+      "note": "often an exonerative formula — these words name the deed but not who did it; check whether the text does",
       "pattern": "\\b(?:officer|police|deputy|trooper)[-\u2010\u2011\u2013 ]involved\\s+(?:shooting|incident)s?\\b|\\b(?:altercation|scuffle)s?\\s+ensued\\b|\\bscuffles?\\s+broke\\s+out\\b|\\bshots?\\s+rang\\s+out\\b|\\buse[-\u2010\u2011\u2013 ]of[-\u2010\u2011\u2013 ]force\\s+incidents?\\b",
       "expected": ["(name the actor and the act: 'an officer shot him', not 'an officer-involved shooting')"]
     },

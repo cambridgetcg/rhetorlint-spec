@@ -44,7 +44,7 @@ node scripts/demo.mjs
   · [manipulative-wording]  "extremely"
       an intensifier — turns up the emotional volume without adding fact
   · [agency-hiding]  "were made"
-      a past-tense passive of a fault, breach, concealment or decision verb — the doer is not named in this clause
+      a past-tense passive of an act someone may have to answer for — the next few words do not say by whom; check whether the text does
   · [manipulative-wording]  "reaching out to"
       often a hedge — can make the statement softer or less exact; honest writers use these words too
 
@@ -75,7 +75,7 @@ const signal = toSignal(result); // redacted aggregate for explicit agent traces
 
 - **Readers** — zero install: [**paste any text into the explorer**](https://cambridgetcg.github.io/rhetorlint-spec/) or [drag the bookmarklet](https://cambridgetcg.github.io/rhetorlint-spec/bookmarklet.html) to your bar. Or the [browser widget](apps/widget): select text on any page, press **Alt+Shift+R**, see the marks. All of it on-device; nothing leaves your browser.
 - **Developers** — `@rhetorlint/core` embeds anywhere JS runs (browser, Node, Deno), emits the versioned JSON, and projects explicitly shareable signals without phrase text by default.
-- **Comms & content teams** — the [`rhetorlint` CLI](packages/cli) as a spin-check in CI: `rhetorlint --max 8 comms/*.md` exits non-zero when a file is too thick with spin. `--sarif` surfaces marks in VS Code and GitHub code-scanning.
+- **Comms & content teams** — the [`rhetorlint` CLI](packages/cli) as a spin-check in CI: `rhetorlint --max 3 comms/*.md` exits non-zero when a file is too thick with spin. `--sarif` surfaces marks in VS Code and GitHub code-scanning.
 - **Public explainers** — the bounded [Truth Release builder](examples/truth-release/BUILD.md) gives anyone one local `start → check → prepare → preview` path from an exact sourced claim to channel briefs, a canonical-page preview, public JSON, and recipient-visible XENIA-informed choices. No KINGDOM membership, install, posting, scheduling, tracking, or account access is required.
 - **Claim correction** — the finite [Claim Feedback example](examples/claim-feedback/README.md) carries one exact claim and supplied crawl receipt through an evidence challenge, attributed reply or correction, an unsigned KARMA draft, and a held AI-training review proposal. Its [public Cloudflare worksheet](https://rhetorlint-claim-feedback.pages.dev/) runs the same deterministic projection in browser memory; the stronger stable-file adapter remains local. It crawls nobody, judges nobody, sends no claim bytes, and has no storage or persistent-write capability.
 - **Agents in the room** — the local [Agent Room example](examples/agent-room/README.md) keeps reply, correction, refusal, rest, leave, withdrawal, and quiet distinct. It makes a deterministic finite view from owner-supplied events and digest references, never a person rank; RhetorLint density and crawler access cannot affect selection or create training permission. Every later-use review stays held and content-free.

@@ -24,20 +24,27 @@ npx @rhetorlint/cli --version
 
 ## Use
 
-Analyze files or pipe text on standard input:
+Analyze files, or pipe text on standard input (the text itself, not a list of
+file names):
 
 ```bash
 rhetorlint statement.txt
 echo "Mistakes were made." | rhetorlint --json
 rhetorlint --sarif press-release.txt > rhetorlint.sarif
-rhetorlint --max 8 comms/*.md
+rhetorlint --max 3 comms/*.md
 ```
 
 `--max <n>` exits with status 1 when any input has more than `n` tells per 100
 words, as the report shows them (one decimal); `--max 0` allows no tell at all.
-Exit status 2 means a bad option, a bad rule pack, or input that could not be
-read as UTF-8 text. The other files are still reported, but a gate never
-passes on a file nobody read.
+Choose `n` from your own text: run without `--max` first, then set it a little
+above what you accept. Short files swing widely, since one tell in ten words
+scores 10. Coming from 0.1, measure again: most text scores lower, and some
+scores higher.
+
+Exit status 2 means a bad option, a bad rule pack, input that could not be read
+as UTF-8 text, or a report that could not be written. The other files are still
+reported, but a gate never passes on a file nobody read. Such a file is named on
+standard error, not in the JSON or SARIF.
 
 A high density is a reason to read the text again, not a verdict on it: careful
 writing uses hedges too.
@@ -45,7 +52,9 @@ writing uses hedges too.
 `--json` prints one result for one input. For two or more files it prints an
 array, and each item adds a `file` key; `[].concat(output)` reads both. `--sarif`
 prints one run whose results name each file: relative to the working directory,
-or as a `file://` URI when it is outside.
+or as a `file://` URI when it is outside. For GitHub code scanning, run it from
+the repository root, because GitHub reads the paths from there. Positions count
+from the character after a byte order mark, if the file starts with one.
 
 | option | effect |
 |---|---|
@@ -57,6 +66,9 @@ or as a `file://` URI when it is outside.
 | `--no-color` | disable ANSI colour |
 | `--version` | print the CLI version |
 | `--help` | print command help |
+
+[Upgrading from 0.1](https://github.com/cambridgetcg/rhetorlint-spec/blob/main/docs/upgrading-from-0.1.md)
+lists what changed.
 
 The CLI installs `@rhetorlint/core` and the English rule pack
 `@rhetorlint/rules-en`. The specification and source live in the RhetorLint

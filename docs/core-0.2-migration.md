@@ -2,7 +2,8 @@
 
 > **The version numbers.** This is about the *output* format, `rhetorlint: "0.1"`
 > to `"0.2"`. The npm package `@rhetorlint/core` 0.2.0 is not that change: it
-> still emits output 0.1.
+> still emits output 0.1. For that one, read
+> [Upgrading from 0.1](upgrading-from-0.1.md).
 
 **Working decision for `codex/core-0.2-reconciliation` · 2026-08-24**
 

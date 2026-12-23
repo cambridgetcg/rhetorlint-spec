@@ -43,6 +43,7 @@ test("the rule pack ships types for both module systems, beside the JSON", () =>
     assert.ok(manifest.files.includes(types.slice(2)));
     assert.ok(existsSync(new URL(types, root)));
   }
+  assert.equal(manifest.types, "rules.d.cts", "TypeScript's node10 resolution reads only this field");
 });
 
 test("the Python engine's package carries the engine's version", () => {
@@ -56,8 +57,10 @@ test("the rule pack's types are core's, copied, and import nothing", () => {
   const part = (from, to) => core.slice(core.indexOf(from), core.indexOf(to)).trimEnd();
   const types = `${part("type RhetorLintLevel", "interface RhetorLintPoint")}\n\n${part("interface RhetorLintRuleBase", "interface AnalyzeOptions")}`;
   for (const file of ["rules.d.ts", "rules.d.cts"]) {
-    const declaration = read(`../packages/rules-en/${file}`);
+    const source = read(`../packages/rules-en/${file}`);
+    assert.doesNotMatch(source, /^(type|interface) /m, "a type nobody can name breaks a consumer's own declarations");
+    const declaration = source.replaceAll("export ", "");
     assert.ok(declaration.includes(types), `${file} differs from core's types: copy them again`);
-    assert.doesNotMatch(declaration, /import/);
+    assert.doesNotMatch(declaration, /^import /m);
   }
 });
