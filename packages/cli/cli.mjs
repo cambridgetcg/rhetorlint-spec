@@ -11,7 +11,7 @@
  *   rhetorlint --sarif press-release.txt > rhetorlint.sarif
  *   rhetorlint --max 3 comms/*.md        # exit 1 if any file exceeds 3 tells/100 words
  */
-import { readFileSync, realpathSync } from "node:fs";
+import { fstatSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, dirname, isAbsolute, join, relative, sep } from "node:path";
 import { isatty } from "node:tty";
@@ -156,6 +156,14 @@ function mergeSarif(logs) {
   }] };
 }
 
+/** Write the report. Node writes a file once and ignores a short count, so a full disk needs this. */
+function writeReport(text) {
+  let toFile = false;
+  try { toFile = fstatSync(1).isFile(); } catch { /* the write below will say */ }
+  if (!toFile) process.stdout.write(text);
+  else try { writeFileSync(1, text); } catch (e) { process.stdout.emit("error", e); }
+}
+
 async function main() {
   const o = parseArgs(process.argv.slice(2));
   if (o.help) { process.stdout.write(HELP + "\n"); return 0; }
@@ -197,12 +205,12 @@ async function main() {
     // The shape follows the files named, not how many could be read.
     const payload = o.files.length < 2 ? results[0].result
       : results.map((r) => ({ file: r.name, ...r.result }));
-    process.stdout.write(JSON.stringify(payload, null, 2) + "\n");
+    writeReport(JSON.stringify(payload, null, 2) + "\n");
   } else if (o.sarif) {
     const logs = results.map(({ uri, result }) => ({ uri, log: toSarif(result, { uri }) }));
-    process.stdout.write(JSON.stringify(o.files.length < 2 ? logs[0].log : mergeSarif(logs), null, 2) + "\n");
+    writeReport(JSON.stringify(o.files.length < 2 ? logs[0].log : mergeSarif(logs), null, 2) + "\n");
   } else if (!o.quiet) {
-    process.stdout.write(results.map((r) => report(r.name, r.result, c)).join("\n") + "\n");
+    writeReport(results.map((r) => report(r.name, r.result, c)).join("\n") + "\n");
   }
 
   // CI gate. The limit is compared with the density the report shows.

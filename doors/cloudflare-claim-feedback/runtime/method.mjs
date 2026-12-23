@@ -2,7 +2,7 @@ export default {
   "engine": {
     "name": "@rhetorlint/core",
     "version": "0.2.0",
-    "source_sha256": "sha256:ddbd7c4e1af6252eb8c72faf1d67feb34e81e19ce99ee80ad772429bec4c7fd1"
+    "source_sha256": "sha256:cbcd4ad5f6bbf833d05ad09249b53d617bcf13b6d45822b79f8a5eb2581da471"
   },
   "signal_projection": {
     "name": "@rhetorlint/core/signals",
@@ -12,7 +12,7 @@ export default {
   "rules": {
     "id": "@rhetorlint/rules-en",
     "version": "0.2.1",
-    "source_sha256": "sha256:99f5b03af3b33069693c644565301ea478dac0454ace838acac62d429250ce98"
+    "source_sha256": "sha256:39f57e479647f05157ff982b667d1bba4df29119f2fdeb3ff7eac4aa67671066"
   },
   "packet_projection": {
     "schema": "claim-feedback.packet/0.2",

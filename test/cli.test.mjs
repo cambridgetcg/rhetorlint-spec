@@ -249,6 +249,10 @@ test("a report that cannot be written, or a stdin that cannot be read, says so a
       const unwritten = spawnSync("node", [CLI, "--sarif", "clean.md"], { cwd: dir, encoding: "utf8", stdio: ["ignore", readOnly, "pipe"] });
       assert.equal(unwritten.status, 2, "1 would mean the gate failed");
       assert.match(unwritten.stderr, /^could not write the report: .*\n$/);
+      writeFileSync(join(dir, "long.md"), (SPECIMEN + "\n").repeat(300));
+      const cut = spawnSync("sh", ["-c", `ulimit -f 1; "$0" "$1" --json long.md > out.json`, process.execPath, CLI], { cwd: dir, encoding: "utf8" });
+      assert.equal(cut.status, 2, "a report cut short is not a report");
+      assert.match(cut.stderr, /^could not write the report: /);
       const unread = spawnSync("node", [CLI], { encoding: "utf8", stdio: [folder, "pipe", "pipe"] });
       assert.equal(unread.status, 2);
       assert.match(unread.stderr, /could not read \(stdin\)/);

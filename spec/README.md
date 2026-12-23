@@ -30,7 +30,7 @@ Every implementation, in any language, emits this one JSON shape. Analyzing the 
     "actual":   "were made",                         // the visible phrase
     "position": { "start": { "line": 1, "column": 69, "offset": 68 },
                   "end":   { "line": 1, "column": 78, "offset": 77 } },
-    "note":     "a past-tense passive of an act someone may have to answer for — the next few words do not say by whom; check whether the text does",
+    "note":     "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
     "expected": ["(name who did it: 'I/we + verb')"],
     "confidence": 0.6,                                // heuristic, NOT a lie probability
     "level":    "note"

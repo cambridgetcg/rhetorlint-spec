@@ -185,7 +185,7 @@ export default {
       "detector": "agentless-passive",
       "level": "note",
       "confidence": 0.6,
-      "note": "a past-tense passive of an act someone may have to answer for — the next few words do not say by whom; check whether the text does",
+      "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
       "expected": [
         "(name who did it: 'I/we + verb')"
       ]
@@ -217,7 +217,7 @@ export default {
       "type": "lexical",
       "level": "info",
       "confidence": 0.6,
-      "note": "an editorializing stance marker — tells the reader how to judge the fact",
+      "note": "often an editorializing stance marker — can tell the reader how to judge the fact",
       "terms": [
         "it should be noted",
         "it is worth noting",
@@ -353,7 +353,7 @@ export default {
       "type": "pattern",
       "level": "note",
       "confidence": 0.7,
-      "note": "often an exonerative formula — these words name the deed but not who did it; check whether the text does",
+      "note": "often an exonerative formula — these words do not say who did what; check whether the text does",
       "pattern": "\\b(?:officer|police|deputy|trooper)[-‐‑– ]involved\\s+(?:shooting|incident)s?\\b|\\b(?:altercation|scuffle)s?\\s+ensued\\b|\\bscuffles?\\s+broke\\s+out\\b|\\bshots?\\s+rang\\s+out\\b|\\buse[-‐‑– ]of[-‐‑– ]force\\s+incidents?\\b",
       "expected": [
         "(name the actor and the act: 'an officer shot him', not 'an officer-involved shooting')"

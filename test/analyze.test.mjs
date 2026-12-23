@@ -583,6 +583,17 @@ test("analyze() reads the pack inside `import * as rules`, however it was wrappe
   assert.throws(() => analyze("text", { rules: { default: "x" } }), /rule pack/);
 });
 
+test("a field named __proto__ is refused like any other the format does not list", () => {
+  const withProto = (value) => Object.defineProperty({ ...RULES }, "__proto__", { value, enumerable: true });
+  for (const value of [null, Object.assign(Object.create(null), { author: "x" }), { author: "x" }]) {
+    assert.throws(() => analyze("text", { rules: withProto(value) }), /property '__proto__' is not supported/);
+  }
+});
+
+test("a negator in quotation marks still guards an absolute", () => {
+  assert.deepEqual(analyze("It is 'not' always true. It is \u2019not\u2019 always true.", { rules: RULES }).marks, []);
+});
+
 test("overlapping lexical terms match longest-first without changing authored order", () => {
   const terms = ["kind", "kind of"];
   const rules = testPack([lexicalRule({ terms })]);
@@ -722,6 +733,12 @@ test("a long text does not stall the engine", () => {
     const seconds = (performance.now() - started) / 1000;
     assert.ok(seconds < 5, `${what}: ${seconds.toFixed(1)} s`);
   }
+});
+
+test("a rule with no note and no advice still gets every text code scanning asks for", () => {
+  const rules = { id: "house", version: "1.0.0", rules: [{ ruleId: "house.the", family: "call", type: "lexical", terms: ["the"] }] };
+  const [rule] = toSarif(analyze("the end", { rules })).runs[0].tool.driver.rules;
+  for (const field of ["shortDescription", "fullDescription", "help"]) assert.equal(rule[field].text, "house.the");
 });
 
 test("toSarif names the file it is given, and refuses an empty name", () => {

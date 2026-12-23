@@ -42,7 +42,7 @@ inside a longer one (`café` in `cafés`); use a `pattern` rule for them.
   "detector": "agentless-passive",
   "level": "note",
   "confidence": 0.6,
-  "note": "a past-tense passive of an act someone may have to answer for — the next few words do not say by whom; check whether the text does",
+  "note": "a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who",
   "expected": ["(name who did it: 'I/we + verb')"]
 }
 ```
@@ -111,9 +111,9 @@ Every other absolute is marked as before. The guard is keyed by ruleId in the en
 
 The human-readable, teachable version — with definitions, worked examples, and SemEval lineage — lives in `spec/taxonomy.yaml`. This JSON is its runtime form; no engine reads the YAML, so `test/taxonomy-agreement.test.mjs` holds the two to the same ids, families and technique labels.
 
-Eleven are new since 0.1.2: `euphemism.institutional`, `editorializing.stance`, `attribution.doubt-verb`, `distancing.doubt-marker`, `attribution.factive`, `implicative.shortfall`, `sourcing.anonymous`, `combat.attack-verb`, `exoneration.formula`, `insinuation.raises-questions` and `puffery.peacock`. [Upgrading from 0.1](https://github.com/cambridgetcg/rhetorlint-spec/blob/main/docs/upgrading-from-0.1.md) lists the rest of what changed.
+Eleven are new since 0.1.2: `euphemism.institutional`, `editorializing.stance`, `attribution.doubt-verb`, `distancing.doubt-marker`, `attribution.factive`, `implicative.shortfall`, `sourcing.anonymous`, `combat.attack-verb`, `exoneration.formula`, `insinuation.raises-questions` and `puffery.peacock`. [Upgrading from 0.1](https://github.com/cambridgetcg/rhetorlint-spec/blob/main/docs/upgrading-from-0.1.md) covers the other main changes.
 
-A note describes what a phrase usually does. The same words can be plain and literal ("Shots rang out as the gunman opened fire"), and then the note is wrong for them: read the sentence, not only the note.
+A note describes what a phrase usually does. The same words can be plain and literal ("Breathe in deeply"), and then the note can be wrong: read the sentence, not only the note.
 
 ## Authoring note
 

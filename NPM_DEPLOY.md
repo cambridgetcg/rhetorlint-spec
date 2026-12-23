@@ -106,7 +106,7 @@ hands a rewrite adapter detached marks. It also brings:
 **Rules-en 0.2.1** adds no pack key. It ships TypeScript types for the pack, for
 `import` and `require`, and its README says how to load it.
 
-- Eleven rules are new since 0.1.2, and `weasel.attribution` reads more verbs.
+- Eleven rules are new since 0.1.2, and `weasel.attribution` reads more words.
   `docs/upgrading-from-0.1.md` lists them with everything else a 0.1 user will
   notice; use it for the GitHub release notes.
 - The notes and suggestions say what the phrase does or leaves out, not why the

@@ -45,7 +45,7 @@ future `minEngine` requirements, and patterns that are known or observed to
 match zero characters. These checks constrain shape and size; they do not
 certify the runtime complexity of an arbitrary regular expression.
 [Upgrading from 0.1](https://github.com/cambridgetcg/rhetorlint-spec/blob/main/docs/upgrading-from-0.1.md)
-lists everything that changed.
+lists what changed.
 
 Since 0.2.0 one rule is read in its clause before it is marked:
 `absolute.universal` leaves a negated absolute ("not guaranteed", "isn't

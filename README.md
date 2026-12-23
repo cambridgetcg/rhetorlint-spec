@@ -44,7 +44,7 @@ node scripts/demo.mjs
   · [manipulative-wording]  "extremely"
       an intensifier — turns up the emotional volume without adding fact
   · [agency-hiding]  "were made"
-      a past-tense passive of an act someone may have to answer for — the next few words do not say by whom; check whether the text does
+      a past-tense passive of an act someone may have to answer for — no 'by ...' follows closely in the same clause; check whether the text says who
   · [manipulative-wording]  "reaching out to"
       often a hedge — can make the statement softer or less exact; honest writers use these words too
 

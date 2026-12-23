@@ -360,7 +360,8 @@ function exactKeys(value, allowed, path) {
 
 function snapshotDataObject(value, path) {
   if (!isObject(value)) return value;
-  const snapshot = {};
+  // No prototype, so a field named __proto__ is refused like any other.
+  const snapshot = Object.create(null);
   for (const key of Reflect.ownKeys(value)) {
     if (typeof key !== "string") {
       invalidPack(path, "symbol properties are not supported");

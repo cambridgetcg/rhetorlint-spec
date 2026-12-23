@@ -231,7 +231,7 @@ families:
 
       - id: combat.attack-verb
         semeval_technique: "Loaded Language"
-        what: "Combat framing — 'rips into', 'lashes out at', 'sparks outrage' — wording that stages a disagreement as an attack scene; the violence lives in the verb, not in any reported act."
+        what: "Combat framing — 'rips into', 'lashes out at', 'sparks outrage' — wording that can stage a disagreement as an attack. Where the text reports real violence, the words are plain."
         why_it_works: "The fight arrives before the content does: the reader's conflict response fires on the staging, and whatever was actually said is received as a blow rather than a statement."
         examples:
           - marked: "The senator ripped into the ruling."
@@ -257,7 +257,7 @@ families:
 
       - id: exoneration.formula
         semeval_technique: "Obfuscation, Intentional Vagueness, Confusion"
-        what: "An exonerative formula — 'an officer-involved shooting', 'an altercation ensued', 'shots rang out' — the deed is in the sentence but the doer is not, without a single passive verb for the structural detector to catch."
+        what: "An exonerative formula — 'an officer-involved shooting', 'an altercation ensued', 'shots rang out' — the words do not say who did what, without a single passive verb for the structural detector to catch."
         why_it_works: "The deed-noun's grammar requires a doer the words never supply, so the harm reads like weather: something that occurred rather than something someone did."
         examples:
           - marked: "An officer-involved shooting occurred at dawn."
@@ -296,7 +296,7 @@ families:
 
       - id: editorializing.stance
         semeval_technique: "Loaded Language"
-        what: "An editorializing stance marker — 'tellingly', 'make no mistake', 'it should be noted' — instructs the reader how to judge the fact before the fact arrives."
+        what: "An editorializing stance marker — 'tellingly', 'make no mistake', 'it should be noted' — can tell the reader how to judge the fact."
         why_it_works: "The judgment is installed ahead of the evidence: by the time the fact lands, the reader has already been told what kind of fact it is."
         examples:
           - marked: "Tellingly, he skipped the hearing."
