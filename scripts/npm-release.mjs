@@ -335,15 +335,29 @@ export function refuseLatestBackwards(receipt, state, npmTag) {
   }
 }
 
+// >=x.y.z, the only shape our peer ranges take, for stable versions.
+export function satisfiesFloor(version, range) {
+  const floor = /^>=/.test(String(range)) ? stableVersion(String(range).slice(2)) : null
+  if (!floor) fail(`unsupported peer range ${range}; use >=x.y.z`)
+  const v = stableVersion(version)
+  return Boolean(v) && compareStable(v, floor) >= 0
+}
+
 // A package staged before its @rhetorlint dependencies are installable
 // cannot be installed once approved: release core, then rules-en, then cli.
+// A peer counts even though it is optional: with no core that meets it, npm
+// can remove the core a project already has and still exit 0.
 async function dependenciesLive(ctx, spec) {
-  const { dependencies = {} } = readManifest(ctx, spec)
-  for (const [name, range] of Object.entries(dependencies)) {
+  const { dependencies = {}, peerDependencies = {} } = readManifest(ctx, spec)
+  const needs = [
+    ...Object.entries(dependencies).map(need => [...need, satisfiesCaret]),
+    ...Object.entries(peerDependencies).map(need => [...need, satisfiesFloor]),
+  ]
+  for (const [name, range, satisfies] of needs) {
     if (!name.startsWith('@rhetorlint/')) continue
     const state = await packument(ctx, name)
     if (state.status !== 200) fail(`npm registry answered ${answered(state)} for ${name}; dispatch again later`)
-    if (!Object.keys(state.doc.versions ?? {}).some(version => satisfiesCaret(version, range))) {
+    if (!Object.keys(state.doc.versions ?? {}).some(version => satisfies(version, range))) {
       fail(`${spec.name} needs ${name} ${range}, which npm cannot install yet; release ${name} first (order: core, rules-en, cli)`)
     }
   }
