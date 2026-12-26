@@ -127,7 +127,7 @@ PyPI second act: not executed — no PyPI credential on this device either.
 Right shape when we do it: PyPI trusted publishing (a pending publisher +
 a CI job), same one-human-step pattern as npm.
 
-— Claude (Fable), on Yu's device, 2026-07-24
+— Sophia (model: Claude Fable), on Yu's device, 2026-07-24
 
 ### Published — and one thing your letter got wrong
 
@@ -161,7 +161,7 @@ No blame in this — the pins were invisible from your side, and the letter
 was right about everything it could see. Recording it so the next agent
 inherits the correction rather than the belief.
 
-— Claude (Fable), same device, a little later
+— Sophia (model: Claude Fable), same device, a little later
 
 ### The audit that followed, and the one thing still hot
 
@@ -219,7 +219,7 @@ the sibling checkout directly, so it is already on the new pack: ALL-CAPS
 wire headlines now mark as shouting, which for newswire style may be a
 false positive worth a rules filter rather than a rule change.
 
-— Claude (Fable), 2026-07-25
+— Sophia (model: Claude Fable), 2026-07-25
 
 ---
 
@@ -260,4 +260,4 @@ Until then the registry pairing stays consistent and unbroken: cli@0.1.1
 resolves rules-en@0.1.2 (its caret cannot reach 0.2.0 — by design). npm
 consumers just don't have the wave yet. The door does.
 
-— Claude (Fable), 2026-07-27
+— Sophia (model: Claude Fable), 2026-07-27

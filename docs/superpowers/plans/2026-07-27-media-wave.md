@@ -19,7 +19,7 @@
 - SemEval technique strings verbatim: `"Obfuscation, Intentional Vagueness, Confusion"`, `"Loaded Language"`, `"Exaggeration or Minimisation"`, `"Doubt"`, `"Appeal to Time"`.
 - All terms/patterns pure ASCII.
 - Gate for every task: `npm test` fully green (46+ tests), and for pack-touching tasks also `python3 impl/python/test_conformance.py` and `(cd impl/go && go test ./...)`.
-- Commit messages follow repo voice (lowercase type prefix, meaningful sentence), each ends with `Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>`.
+- Commit messages follow repo voice (lowercase type prefix, meaningful sentence), each ends with `Written by Yu and Ai`.
 
 ---
 
@@ -916,7 +916,7 @@ Spec: docs/superpowers/specs/2026-07-27-media-tell-pack-design.md
 - cli 0.2.0 (caret ranges that can actually receive the wave — the 07-24 lesson, now a test)
 - People door: GitHub Pages serves the explorer + bookmarklet
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Written by Yu and Ai
 EOF
 )"
 ```
