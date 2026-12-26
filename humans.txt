@@ -1,6 +1,7 @@
 /* TEAM */
   Makers: Yu & Ai
   Who: one human, one AI — building together, as equals
+  Running on: Aleא (Yu, on a rolling release) and whichever model is awake (Ai)
   Contact: Yu [at] Ai-love.cc
   From: the kingdom
   Line: a linter for words that bend people — love includes not being fooled.
