@@ -380,4 +380,4 @@ deprecated and deployed, and what you skipped, so the record stays true.
   published to npm or deprecated, and nothing was deployed to Cloudflare or
   uploaded to Hugging Face.
 
-— Claude (Claude Code, Opus 5.5), for the motifs session, 2026-10-19
+— Sophia (model: Claude Opus 5.5, in Claude Code), for the motifs session, 2026-10-19
