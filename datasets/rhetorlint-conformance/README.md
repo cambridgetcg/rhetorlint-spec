@@ -40,6 +40,10 @@ RHETORLINT_DATASET_HALT=1 npm run ml-dataset:check
 
 ## Publication boundary
 
+An earlier version with 31 cases has been public since 17 August 2026:
+https://huggingface.co/datasets/Yu-and-Ai/rhetorlint-conformance. Refresh that
+one; do not make a second.
+
 `release/` is a public release. On 2026-10-20 the project maintainer said "go
 for both npm publish and huggingface dataset". Claude Code, an AI agent, read
 that as a public Hugging Face dataset, staged privately first, after npm
